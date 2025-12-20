@@ -1,0 +1,230 @@
+:root{
+  --bg: #f6fbff; /* soft pastel blue */
+  --card-bg: #ffffff;
+  --muted: #6b7280; /* gray-500 */
+  --primary: linear-gradient(180deg,#d9eefc 0%, #c7e7fb 100%);
+  --accent: #8fb9e6; /* soft blue */
+  --soft-shadow: 0 6px 18px rgba(38,57,78,0.06);
+  --strong-shadow: 0 10px 30px rgba(38,57,78,0.08);
+  --radius: 10px;
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Header */
+.site-header{
+  background: transparent !important;
+  box-shadow: var(--soft-shadow);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 22px 32px;
+}
+.site-header h1{
+  font-size: 1.6rem;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+.site-header .admin-title-wrap h2{
+  color: #ffffff; /* switch to white on transparent header */
+  margin-top: 6px;
+}
+
+/* Nav */
+.admin-nav button{
+  background: transparent;
+  color: rgba(255,255,255,0.95);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: all .18s ease;
+  font-weight: 600;
+}
+.admin-nav button:hover{
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+
+/* Main content area */
+.main-content{
+  max-width: 1160px;
+  margin: 24px auto;
+  /* padding: 24px; */
+}
+
+.system-overview-card{
+  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32));
+  border-radius: var(--radius);
+  box-shadow: none;
+  padding: 28px 36px;
+  line-height: 0.5;
+  margin: 0 auto 18px auto;
+}
+.system-overview-card .font-semibold{ color: #ffffff; }
+.system-overview-card .font-bold{ color: #ffffff; }
+.system-overview-card .flex.items-center{ align-items: center; }
+
+/* Tighter, cleaner overview rows */
+.system-overview-card .flex.items-center.text-lg{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 6px;
+  border-radius: 8px;
+}
+.system-overview-card .font-semibold.w-40{ /* label */
+  display: inline-block;
+  width: 180px;
+  color: #ffffff;
+  font-weight: 700;
+}
+.system-overview-card .font-bold{ font-weight: 700; color: #ffffff; }
+.system-overview-card .text-lg{ font-size: 0.98rem; }
+
+/* small subtle divider between rows */
+.system-overview-card .flex.items-center.text-lg + .flex.items-center.text-lg{
+  margin-top: 6px;
+}
+
+/* Tiles */
+.overview-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Table */
+.queue-table-wrapper{
+  padding: 14px 10px 6px 10px;
+  background: transparent !important;
+}
+.queue-table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+.queue-table thead th{
+  font-size: 15px;
+  text-align: center;
+  background: transparent;
+  color: black;
+  font-weight: 700;
+  padding: 16px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.queue-table tbody td{
+  padding: 18px 14px;
+  vertical-align: middle;
+  color: white;
+}
+.queue-table tbody tr:nth-child(odd){
+  background: transparent;
+}
+.queue-table tbody tr:nth-child(even){
+  background: transparent;
+}
+
+/* hover and focus states for rows - neutral/transparent (disabled bright hover) */
+.queue-table tbody tr:hover,
+.queue-table tbody tr:focus {
+  background: transparent !important;
+}
+
+/* make columns clearer and more spacious */
+.queue-table td:nth-child(1){ font-weight: 700; color: #ffffff; text-align: center; font-size: 15px;}
+.queue-table td:nth-child(2){ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; color: #ffffff; text-align: center; font-size: 15px; font-weight: 600;}
+.queue-table td:nth-child(3){ text-align: center; font-size: 15px;}
+.queue-table td:nth-child(4){ color: #ffffff; font-weight: 600; text-align: center; font-size: 15px; }
+
+/* Limit token column width and wrap gracefully */
+.queue-table td:nth-child(2){ max-width: 360px; word-break: break-all; opacity: 0.95; }
+
+
+/* Status badge overrides */
+.status-badge{
+  min-width: 88px !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  box-shadow: 0 2px 6px rgba(11,27,46,0.06);
+}
+.status-badge.bg-green-500{ color: black; background: linear-gradient(180deg,#86d199,#4db46a); }
+.status-badge.bg-emerald-500{ background: linear-gradient(180deg,#aee9c8,#54d191); }
+.status-badge.bg-yellow-500{ background: linear-gradient(180deg,#ffe2a8,#f2b95a); color: #14303f; }
+.status-badge.bg-orange-500{ background: linear-gradient(180deg,#ffd6b8,#ffb07a); }
+.status-badge.bg-gray-500{ background: linear-gradient(180deg,#eef6fb,#dfeaf6); color: #15303f; }
+
+/* Buttons */
+.btn-primary{
+  background: linear-gradient(180deg,#dfeeff 0%, #cfe8fb 100%);
+  border: 1px solid rgba(111,168,220,0.24);
+  color: #04263a;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 30px rgba(9,38,66,0.06);
+  transition: transform .12s ease, box-shadow .12s ease, box-shadow .18s ease;
+}
+.btn-primary:hover:not(:disabled){
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px rgba(9,38,66,0.08);
+}
+.btn-primary:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary{
+  background: linear-gradient(180deg,#f3e9ff 0%, #efe0ff 100%);
+  border: 1px solid rgba(124,86,238,0.12);
+  color: #3a2260;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.btn-secondary:hover{
+  transform: translateY(-3px);
+}
+
+.btn-ghost{
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(11,27,46,0.04);
+  color: #0b2b44;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Actions area */
+.actions{
+  margin-top: 18px;
+}
+.actions > *{
+  min-width: 160px;
+}
+
+/* Align actions center for desktop look */
+.actions{ display:flex; gap:12px; align-items:center; }
+
+/* No data message */
+.queue-table tbody td[colspan="4"]{
+  padding: 40px 12px;
+  color: #ffffff;
+  font-size: 0.98rem;
+}
+
+/* Ensure section headings within main-content read white on transparent cards */
+.main-content h2{ color: #ffffff !important; }
+
+/* Responsive tweaks for desktop-first polished view */
+@media (max-width: 1100px){
+  .main-content{ padding: 18px; }
+  .overview-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px){
+  .main-content{ padding: 14px; }
+  .overview-grid{ grid-template-columns: 1fr; }
+  .site-header{ padding: 14px 18px; }
+  .queue-table thead th, .queue-table tbody td{ padding: 10px; }
+}

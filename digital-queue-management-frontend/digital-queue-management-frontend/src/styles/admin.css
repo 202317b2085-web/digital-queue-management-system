@@ -1,0 +1,259 @@
+/* Admin UI - Professional theme
+   Usage: import './styles/admin.css' from your app entry or specific admin pages
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+  /* Color palette */
+  --bg: #F7F9FB;
+  --surface: #FFFFFF;
+  --muted: #6B7280;
+  --primary: #0F62FE; /* vivid blue */
+  --primary-600: #0B53D9;
+  --accent: #00BFA6; /* teal */
+  --danger: #EF4444;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --glass: rgba(15,98,254,0.06);
+
+  /* Greys */
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --text: #111827;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-sm: 13px;
+
+  /* Layout */
+  --container-max: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Spacing scale */
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Shadows (subtle) */
+  --shadow-sm: 0 1px 2px rgba(16,24,40,0.04);
+  --shadow-md: 0 6px 18px rgba(15,23,42,0.06);
+  --shadow-lg: 0 10px 30px rgba(15,23,42,0.08);
+
+  /* Transition */
+  --ease: cubic-bezier(.2,.9,.2,1);
+  --fast: 180ms;
+  --med: 280ms;
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: var(--font-sans);
+  font-size:var(--text-base);
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Container */
+.admin-container{
+  max-width:var(--container-max);
+  margin:0 auto;
+  padding:var(--space-lg);
+}
+
+/* Typography */
+h1,h2,h3,h4{margin:0 0 var(--space-sm) 0;font-weight:600;color:var(--text)}
+h1{font-size:28px}
+h2{font-size:20px}
+p{margin:0 0 var(--space-md) 0; color:white}
+
+/* Utilities (reusable) */
+.flex{display:flex}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.gap-sm{gap:var(--space-sm)}
+.gap-md{gap:var(--space-md)}
+.text-muted{color:var(--muted)}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace}
+
+/* Navbar */
+.admin-navbar{
+  background:var(--surface);
+  border-bottom:1px solid var(--gray-200);
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:var(--shadow-sm);
+}
+.admin-brand{display:flex;align-items:center;gap:12px}
+.admin-brand h1{font-size:20px}
+.admin-navbar .nav-actions button{background:transparent;border:0;padding:8px;cursor:pointer;transition:transform var(--fast) var(--ease)}
+.admin-navbar .nav-actions button:hover{transform:translateY(-2px)}
+
+/* Sidebar */
+.admin-layout{display:flex;flex-direction:column;min-height:calc(100vh - 64px)}
+
+/* Convert the legacy left sidebar into a horizontal top navigation bar
+   so admin pages show actions at the top and content stacked below. */
+.admin-sidebar{
+  width:100%;
+  background:var(--surface);
+  border-bottom:1px solid var(--gray-200);
+  padding:8px var(--space-md);
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.admin-sidebar a{
+  color:var(--gray-600);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:background var(--fast) var(--ease),color var(--fast) var(--ease);
+}
+.admin-sidebar a:hover{background:var(--gray-100);color:var(--text)}
+.admin-sidebar a.active{background:var(--glass);color:var(--primary)}
+
+/* Main content area */
+.admin-main{flex:1;padding:var(--space-lg);min-width:0}
+
+/* Cards */
+.card{
+  background:var(--surface);
+  border-radius:var(--radius-md);
+  padding:var(--space-md);
+  box-shadow:var(--shadow-sm);
+  border:1px solid transparent;
+  transition:box-shadow var(--med) var(--ease),transform var(--med) var(--ease);
+}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.card-row{display:grid;grid-template-columns:repeat(1,1fr);gap:var(--space-md)}
+@media(min-width:900px){.card-row{grid-template-columns:repeat(3,1fr)}}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-sm)}
+.card-title{font-weight:700}
+
+/* Stats list inside a card */
+.stat-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px}
+.stat-item .value{font-weight:700;font-size:18px}
+
+/* Tables */
+.table{width:100%;border-collapse:collapse;background:transparent}
+.table thead th{background:transparent;text-align:center;padding:12px;color:var(--gray-600);font-weight:600;border-bottom:1px solid var(--gray-200)}
+.table tbody td{padding:14px;text-align:center;border-bottom:1px solid var(--gray-100);color:var(--gray-600)}
+.table tbody tr:nth-child(odd){background:transparent}
+.table .badge{display:inline-block}
+
+/* Forms */
+.form-row{display:flex;flex-direction:column;gap:8px;margin-bottom:var(--space-md)}
+label{font-size:13px;color:var(--gray-600)}
+input[type=text],input[type=email],select,textarea{
+  width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--gray-200);background:linear-gradient(180deg,var(--surface),var(--surface));transition:border-color var(--fast) var(--ease),box-shadow var(--fast) var(--ease);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 6px 20px rgba(15,98,254,0.06)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid transparent;font-weight:600;cursor:pointer;transition:all var(--fast) var(--ease)}
+.btn:disabled{opacity:0.6;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-600);box-shadow:0 8px 20px rgba(11,83,217,0.12);transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--gray-200);}
+.btn-outline{background:transparent;border:1px solid var(--gray-200);color:var(--text)}
+.btn-danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+
+/* Badges & status */
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;color:#fff;background:var(--gray-500)}
+.badge--success{background:var(--success)}
+.badge--warning{background:var(--warning);color:#111}
+.badge--danger{background:var(--danger)}
+
+/* Alerts */
+.alert{padding:12px 16px;border-radius:10px;margin-bottom:var(--space-md);display:flex;gap:12px;align-items:flex-start}
+.alert--info{background:rgba(15,98,254,0.06);color:var(--primary);border:1px solid rgba(15,98,254,0.12)}
+.alert--success{background:rgba(16,185,129,0.06);color:var(--success);border:1px solid rgba(16,185,129,0.12)}
+.alert--danger{background:rgba(239,68,68,0.06);color:var(--danger);border:1px solid rgba(239,68,68,0.12)}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:60}
+.modal{background:var(--surface);border-radius:var(--radius-lg);max-width:720px;width:100%;padding:20px;box-shadow:var(--shadow-lg)}
+
+/* Footer */
+.admin-footer{padding:18px 20px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--gray-100);background:transparent}
+
+/* Responsive helpers */
+@media (max-width:768px){
+  /* Keep the top nav visible on small screens; allow wrapping and tighter padding */
+  .admin-sidebar{display:flex;padding:8px 12px;gap:6px}
+  .admin-layout{flex-direction:column}
+  .admin-container{padding:12px}
+  .card-row{grid-template-columns:1fr}
+}
+
+/* Small utilities */
+.text-center{text-align:center}
+.ml-auto{margin-left:auto}
+.mb-0{margin-bottom:0}
+
+/* Accessible focus helper */
+.focus-ring:focus{outline:3px solid rgba(15,98,254,0.12);outline-offset:2px}
+
+/* Minimal shadow utility for specific elements */
+.soft-shadow{box-shadow:var(--shadow-md)}
+
+/* Admin page overrides: hide any legacy sidebars and force stacked layout
+   for the four admin roots so actions appear above content. Use !important
+   to override other layout CSS that may create a left column. */
+.admin-dashboard .sidebar, .admin-dashboard .app-sidebar, .admin-dashboard .w-64, .admin-dashboard .app-sidebar-layout,
+.queue-status-analytics-root .sidebar, .queue-status-analytics-root .app-sidebar, .queue-status-analytics-root .w-64, .queue-status-analytics-root .app-sidebar-layout,
+.queue-rebalancing-root .sidebar, .queue-rebalancing-root .app-sidebar, .queue-rebalancing-root .w-64, .queue-rebalancing-root .app-sidebar-layout,
+.token-history .sidebar, .token-history .app-sidebar, .token-history .w-64, .token-history .app-sidebar-layout {
+  display: none !important;
+}
+
+/* Force the admin roots to stack vertically and make content full width */
+.admin-dashboard, .queue-status-analytics-root, .queue-rebalancing-root, .token-history {
+  display: block !important;
+  width: 100% !important;
+}
+
+.admin-dashboard .site-header, .queue-status-analytics-root .site-header, .queue-rebalancing-root .site-header, .token-history .token-history__header {
+  width: 100% !important;
+}
+
+.admin-dashboard .main-content, .queue-status-analytics-root .main-content, .queue-rebalancing-root .p-8, .token-history .token-history__table {
+  width: 100% !important;
+  padding: 5px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Example: status pill colors compatible with AdminDashboard statuses */
+.status-pill{padding:6px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:12px}
+.status-active{background:var(--success)}
+.status-waiting{background:var(--warning);color:#111}
+.status-completed{background:#16A34A}
+.status-hold{background:#F97316}
+
+/* Small responsive table wrapper */
+.table-wrap{overflow:auto;border-radius:8px}
+
+/* END of file */

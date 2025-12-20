@@ -1,0 +1,381 @@
+/* Button overrides to ensure buttons show their intended color in normal state
+   This file is imported last to enforce default backgrounds across the app.
+*/
+
+/* Base button fallback - prefer primary for plain .btn instances */
+.btn {
+  background: var(--primary-color) !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-md) !important;
+  border: none !important;
+}
+
+/* Primary */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark, var(--primary-700)) 100%) !important;
+  color: var(--text-inverse, #fff) !important;
+}
+
+.btn-primary:hover:not([disabled]) {
+  background: linear-gradient(135deg, var(--primary-dark, var(--primary-700)) 0%, var(--primary-color) 100%) !important;
+}
+
+/* Secondary */
+.btn-secondary {
+  background: var(--secondary-color, #6b7280) !important;
+  color: #fff !important;
+}
+
+.btn-secondary:hover:not([disabled]) {
+  background: var(--secondary-dark, #4b5563) !important;
+}
+
+/* Success, Danger, Warning */
+.btn-success { background: linear-gradient(135deg, var(--success-color, #10b981) 0%, var(--success-dark, #059669) 100%) !important; color: #fff !important; }
+.btn-danger  { background: linear-gradient(135deg, var(--danger-color, #ef4444) 0%, var(--danger-dark, #dc2626) 100%) !important; color: #fff !important; }
+.btn-warning { background: linear-gradient(135deg, var(--warning-color, #f59e0b) 0%, var(--warning-dark, #d97706) 100%) !important; color: #fff !important; }
+
+/* Outline and ghost should keep their styles but ensure hover shows colored background */
+.btn-outline:hover:not([disabled]) {
+  background: var(--primary-color) !important;
+  color: #fff !important;
+}
+
+.btn-ghost:hover:not([disabled]) {
+  background: rgba(37, 99, 235, 0.08) !important;
+}
+
+/* Keep disabled clearly dimmed */
+.btn:disabled,
+button:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.1) !important;
+}
+
+/* Small tweaks for icon alignment */
+.btn .icon { margin-right: 0.5rem; vertical-align: middle; }
+
+/* Profile header / hero size overrides - reduce vertical height for all profile pages */
+/* These rules override earlier large hero styles from navbar-auth.css and _profile.css */
+.profile-header {
+  padding: 12px 14px !important;
+  gap: 10px !important;
+  border-radius: 10px !important;
+}
+
+/* Reduce decorative circle size */
+.profile-header::before {
+  width: 160px !important;
+  height: 160px !important;
+  top: -25% !important;
+  right: -10% !important;
+  opacity: 0.08 !important;
+}
+
+/* Smaller avatar variants used across profile pages */
+.profile-avatar-large,
+.profile-header .avatar-lg {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 10px !important;
+  font-size: 1.4rem !important;
+}
+
+/* Reduce heading sizes inside profile header */
+.profile-header h1,
+.profile-name {
+  font-size: 1.4rem !important;
+  margin: 0 !important;
+}
+
+.profile-subtitle { font-size: 0.95rem !important; opacity: 0.9 !important; }
+.profile-role { font-size: 1.35rem !important; opacity: 0.98 !important; font-weight: 650 !important; }
+
+/* Tighter spacing for the profile page container */
+.profile-container,
+.profile-page { padding: 8px 12px !important; margin: auto !important; }
+
+@media (max-width: 980px) {
+  .profile-header { padding: 10px !important; }
+  .profile-avatar-large, .profile-header .avatar-lg { width: 48px !important; height: 48px !important; }
+  .profile-header h1, .profile-name { font-size: 1.1rem !important; }
+}
+
+/* Change profile header title/subtitle color from white to a darker tone
+   Default uses a dark navy for strong contrast and professional look.
+   If you'd like a different color, give me a hex (e.g. #0b1b2b) or a variable name. */
+:root {
+  --profile-header-text: #ddd8d8;
+  --profile-header-subtext: #ddd8d8;
+}
+
+.profile-header h1,
+.profile-name {
+  color: var(--profile-header-text) !important;
+  text-shadow: none !important;
+}
+
+.profile-subtitle {
+  color: var(--profile-header-subtext) !important;
+}
+
+.profile-role {
+  color: #ffffff !important;
+  font-size: 1.75rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.3px !important;
+}
+
+/* Reduce spacing between status/role area and the profile fields inside cards */
+.profile-card .mb-6 {
+  margin-bottom: 8px !important;
+}
+
+/* Ensure role paragraph does not add extra top/bottom space (overrides Tailwind mt-2)
+   and keep it compact across profile pages */
+.profile-role {
+  margin: 0 0 6px 0 !important;
+}
+
+/* =========================================
+   Enhanced Profile Card & Field Styles
+   Polished card surfaces, field panels, values and action buttons
+   Applies globally to all profile pages via this overrides file.
+   ========================================= */
+
+.profile-card {
+  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32)) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  box-shadow: 0 10px 26px rgba(2,6,23,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.04) !important;
+}
+
+/* Compact, polished profile field styles (applies across all profile pages) */
+.profile-card .profile-field {
+  background: transparent !important;
+  padding: 6px 8px !important;
+  margin: 0 0 6px 0 !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.profile-card .field-label,
+.profile-card .profile-field-label,
+.profile-card .label {
+  font-size: 0.72rem !important;
+  color: rgba(255,255,255,0.85) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  margin: 0 !important;
+}
+
+.profile-card .field-value,
+.profile-card .profile-field .field-value,
+.profile-card .value {
+  font-size: 1.02rem !important;
+  font-weight: 500 !important;
+  color: white !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* Two-column compact rows */
+.profile-card .profile-field-inline {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+/* Tighter small lists and info rows */
+.profile-card .info-list { padding: 6px 0 !important; gap: 6px !important; font-weight: 800;}
+.profile-card .info-list li { padding: 4px 0 !important; }
+
+/* Make action area a little closer to fields */
+.profile-card .profile-actions { margin-top: 15px !important; }
+
+/* Avoid unintended Tailwind margin overrides inside profile cards */
+.profile-card .mt-2 { margin-top: 6px !important; }
+.profile-card .mb-6 { margin-bottom: 5px !important; }
+
+.profile-grid .profile-field,
+.profile-card .profile-field {
+  background: rgba(255,255,255,0.03) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: 0 4px 12px rgba(2,6,23,0.03) inset !important;
+}
+
+.field-label {
+  font-size: 0.72rem !important;
+  color: rgba(255,255,255,0.85) !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+/* Loading text on profile-card */
+.profile-card .loading-text,
+.loading-text {
+  color: rgba(255,255,255,0.95) !important;
+}
+
+.profile-card-title,
+.profile-card-text {
+  color: rgba(255,255,255,0.95) !important;
+}
+
+/* Override utility/text color classes inside profile cards */
+.profile-card label,
+.profile-card .text-gray-700,
+.profile-card .text-gray-600 {
+  color: rgba(255,255,255,0.92) !important;
+}
+
+.field-value {
+  font-weight: 700 !important;
+  color: #0b1220 !important;
+  font-size: 1rem !important;
+  line-height: 1.25 !important;
+}
+
+/* Action buttons area */
+.profile-actions { gap: 8px !important; margin-top: 8px !important; }
+
+.profile-actions .btn {
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  box-shadow: 0 6px 16px rgba(2,6,23,0.08) !important;
+  transition: transform 160ms ease, box-shadow 160ms ease !important;
+}
+
+.profile-actions .btn:hover:not([disabled]) { transform: translateY(-3px) !important; }
+
+.profile-actions .btn-primary {
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-dark, #764ba2)) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.profile-actions .btn-danger {
+  background: linear-gradient(90deg, #ef4444, #dc2626) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+/* Make the small info list match the card tone */
+.info-list li { background: transparent !important; padding: 6px 0 !important; }
+.info-list li .check { color: var(--profile-accent) !important; font-weight:900 !important; }
+
+/* Active account badge / status */
+.active-account {
+  background: transparent !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.profile-status,
+.active-badge,
+.badge-active {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06)) !important;
+  color: #065f46 !important; /* dark green */
+  font-weight: 700 !important;
+  border: 1px solid rgba(16,185,129,0.12) !important;
+  font-size: 0.85rem !important;
+}
+
+/* Reduce gaps inside the grid to minimize empty space between fields */
+.profile-grid { gap: 10px !important; }
+.profile-card { padding: 12px !important; }
+
+/* Tighter card top spacing */
+.profile-card + .profile-card { margin-top: 8px !important; }
+
+/* ==========================
+   Settings modal / compact profile styles
+   Apply a cleaner, compact look inside settings modal and profile panels
+   ========================== */
+.settings-modal {
+  height: 550px !important;
+  max-width: 520px !important;
+  padding: 22px !important;
+  border-radius: 10px !important;
+  background: transparent;
+}
+
+.settings-modal .profile-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding-bottom: 6px !important;
+}
+
+.settings-modal .avatar-lg,
+.settings-modal .profile-avatar-large {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 1.05rem !important;
+  border-radius: 8px !important;
+}
+
+.settings-modal .profile-field {
+  padding: 6px 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid rgba(15,23,42,0.04) !important;
+}
+
+.settings-modal .profile-field:last-child { border-bottom: none !important; }
+
+.settings-modal .field-label,
+.settings-modal .profile-field-label {
+  font-size: 0.70rem !important;
+  color: #6b7280 !important;
+  text-transform: uppercase !important;
+  margin: 0 0 4px 0 !important;
+}
+
+.settings-modal .field-value,
+.settings-modal .profile-field .field-value {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #0b1220 !important;
+  margin: 0 !important;
+}
+
+.settings-modal .info-list { padding: 6px 0 !important; gap: 6px !important; }
+.settings-modal .info-list li { padding: 4px 0 !important; }
+
+.settings-modal .profile-actions { display: flex !important; justify-content: flex-end !important; gap: 8px !important; margin-top: 8px !important; }
+
+/* Keep small utility spacing consistent inside settings */
+.settings-modal .mt-2 { margin-top: 6px !important; }
+.settings-modal .mb-6 { margin-bottom: 8px !important; }
+
+/* Responsive: stack action buttons full width on small screens */
+@media (max-width: 540px) {
+  .profile-grid { grid-template-columns: 1fr !important; }
+  .profile-actions { flex-direction: column !important; }
+  .profile-actions .btn { width: 100% !important; }
+}
+
+/* Subtle focus states for fields inside cards */
+.profile-grid .profile-field:focus-within { box-shadow: 0 10px 30px rgba(102,126,234,0.06) !important; border-color: rgba(102,126,234,0.12) !important; }
+
+/* Reduce border prominence when inside lighter themes */
+.profile-card[style*="background: transparent"] { border-color: rgba(15,23,42,0.03) !important; }

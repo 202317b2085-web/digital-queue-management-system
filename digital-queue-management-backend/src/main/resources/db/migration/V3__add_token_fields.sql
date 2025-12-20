@@ -1,0 +1,41 @@
+-- V3__add_token_fields.sql
+-- Add QUEUE_POSITION, NO_SHOW_TIMEOUT_AT, HOLD_REASON to TOKENS if missing
+-- Oracle-compatible: checks USER_TAB_COLUMNS and issues ALTER TABLE only when needed.
+
+DECLARE
+  v_count NUMBER;
+BEGIN
+  -- QUEUE_POSITION
+  SELECT COUNT(*) INTO v_count FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'TOKENS' AND COLUMN_NAME = 'QUEUE_POSITION';
+  IF v_count = 0 THEN
+    EXECUTE IMMEDIATE 'ALTER TABLE TOKENS ADD (QUEUE_POSITION NUMBER(10))';
+  END IF;
+
+  -- NO_SHOW_TIMEOUT_AT
+  SELECT COUNT(*) INTO v_count FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'TOKENS' AND COLUMN_NAME = 'NO_SHOW_TIMEOUT_AT';
+  IF v_count = 0 THEN
+    EXECUTE IMMEDIATE 'ALTER TABLE TOKENS ADD (NO_SHOW_TIMEOUT_AT TIMESTAMP)';
+  END IF;
+
+  -- HOLD_REASON
+  SELECT COUNT(*) INTO v_count FROM USER_TAB_COLUMNS WHERE TABLE_NAME = 'TOKENS' AND COLUMN_NAME = 'HOLD_REASON';
+  IF v_count = 0 THEN
+    EXECUTE IMMEDIATE 'ALTER TABLE TOKENS ADD (HOLD_REASON VARCHAR2(255))';
+  END IF;
+
+  -- Populate QUEUE_POSITION for existing WAITING tokens partitioned by assigned_counter
+  FOR r IN (
+    SELECT id, ROW_NUMBER() OVER (PARTITION BY assigned_counter ORDER BY created_at) AS rn
+    FROM tokens
+    WHERE status = 'WAITING' AND assigned_counter IS NOT NULL
+  ) LOOP
+    BEGIN
+      EXECUTE IMMEDIATE 'UPDATE tokens SET queue_position = :1 WHERE id = :2' USING r.rn, r.id;
+    EXCEPTION WHEN OTHERS THEN
+      NULL; -- ignore individual update failures
+    END;
+  END LOOP;
+
+  COMMIT;
+END;
+/

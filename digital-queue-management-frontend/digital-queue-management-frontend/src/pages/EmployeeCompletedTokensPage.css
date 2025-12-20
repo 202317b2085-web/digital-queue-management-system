@@ -1,0 +1,74 @@
+:root{
+  --ec-bg-start: #f3f7fb;
+  --ec-bg-end: #eef4fb;
+  --ec-card: #ffffff;
+  --ec-muted: #6b7280;
+  --ec-primary: #2563eb;
+  --ec-accent: #60a5fa;
+  --ec-radius: 12px;
+  --ec-shadow: 0 10px 30px rgba(15,23,42,0.06);
+  --ec-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.ec-container{ max-width: 2200px; margin: 0 auto; }
+
+.ec-header{ display:flex; align-items:center; margin-top: 15px; gap:12px; margin-bottom:18px; }
+.ec-title{ font-size:1.5rem; font-weight:800; margin:0; color: white;}
+.ec-sub{ color:var(--ec-muted); font-size:0.95rem; }
+
+.ec-actions{ display:flex; gap:8px; align-items:center; margin:14px 0 18px; }
+.ec-actions .btn{ border: none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:700; }
+.btn-ghost{ background: transparent; border:1px solid rgba(15,23,42,0.06); }
+.btn-refresh{ background: linear-gradient(90deg,var(--ec-primary), var(--ec-accent)); color:#fff; box-shadow: 0 8px 20px rgba(37,99,235,0.12); }
+.btn-secondary{ background:#f3f4f6; color:#0f172a; }
+.btn-danger{ background:#f97373; color:#fff; }
+.btn-purple{ background:linear-gradient(90deg,#8b5cf6,#7c3aed); color:#fff; }
+
+.ec-card{ border-radius: var(--ec-radius); box-shadow: var(--ec-shadow); padding:18px; }
+
+.ec-table-wrap{ overflow:auto; border-radius:8px; }
+.ec-table{ width:100%; border-collapse:collapse; min-width:720px; }
+.ec-table th, .ec-table td{ text-align:center; padding:12px 14px; color: white; border-bottom:1px solid rgba(15,23,42,0.04); vertical-align:middle; }
+.ec-table thead th{ background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(250,250,255,0.9)); font-weight:700; color:#374151; }
+
+.status-chip{ display:inline-block; padding:6px 12px; border-radius:999px; font-weight:700; font-size:0.85rem; color:#fff; }
+.status-completed{ background:linear-gradient(90deg,#34d399,#10b981); }
+
+.ec-empty{ padding:18px; text-align:center; color:var(--ec-muted); }
+
+.ec-back{ display:inline-flex; align-items:center; gap:8px; color:var(--ec-primary); background:transparent; border:none; cursor:pointer; font-weight:700; }
+
+/* subtle background image */
+.ec-page::before{ content:''; position:fixed; right:12px; top:12px; width:420px; height:420px; background-size:cover; background-repeat:no-repeat; opacity:0.04; pointer-events:none; }
+
+@media (max-width: 900px){
+  .ec-container{ padding:0 12px; }
+  .ec-table{ min-width:600px; }
+}
+
+@media (max-width: 640px){
+  .ec-header{ flex-direction:column; align-items:flex-start; gap:6px; }
+  .ec-actions{ width:100%; gap:8px; }
+  .ec-table{ min-width:480px; }
+}
+
+/* Make all table cells/rows transparent and keep default cursor */
+.ec-table th,
+.ec-table td {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Remove hover highlight and ensure cursor stays default */
+.ec-table tbody tr,
+.ec-table tbody tr:hover {
+  background: transparent !important;
+  cursor: default !important;
+}
+
+/* If any clickable rows use pointer, override them */
+.ec-table tbody tr[class*="click"],
+.ec-table tbody tr[role="button"],
+.ec-table tbody tr[onclick] {
+  cursor: default !important;
+}

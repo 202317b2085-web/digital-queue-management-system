@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "DQMS Backend Controllers",
+    "_postman_id": "dqms-backend-controllers",
+    "description": "Collection of backend endpoints discovered in src/main/java/com/bits/digital/queue/management/controller",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"jdoe\",\n  \"password\": \"Password123!\",\n  \"fullname\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"role\": \"EMPLOYEE\",\n  \"branchId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/signup" }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"jdoe\",\n  \"password\": \"Password123!\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/login" }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john@example.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/forgot-password" }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": { "mode": "raw", "raw": "{\n  \"resetToken\": \"<reset-token-from-forgot>\",\n  \"newPassword\": \"NewPass123!\",\n  \"confirmPassword\": \"NewPass123!\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/auth/reset-password" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        { "name": "Get Queues", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/queues" } } },
+        { "name": "Trigger Rebalance", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalance" } } },
+        { "name": "Manual Rebalance (create)", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{authToken}}"}], "body": { "mode":"raw", "raw": "{\n  \"tokenId\": 123,\n  \"fromCounter\": 1,\n  \"toCounter\": 2,\n  \"reason\": \"MANUAL_ADJUST\"\n}" }, "url": { "raw": "{{baseUrl}}/api/admin/rebalancing" } } },
+        { "name": "Trigger Manual Rebalance", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalancing/trigger" } } },
+        { "name": "Get Rebalancing By ID", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalancing/1" } } },
+        { "name": "Delete Rebalancing", "request": { "method": "DELETE", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalancing/1" } } },
+        { "name": "Get All Tokens", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/tokens" } } },
+        { "name": "Token History (query)", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/token-history?status=COMPLETED&page=0&size=20" } } },
+        { "name": "Get Rebalancing Status", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalancing/status" } } },
+        { "name": "Get Rebalancing History", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalancing/history" } } },
+        { "name": "Set Auto Rebalance", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalancing/auto-rebalance?enabled=true" } } },
+        { "name": "Set Rebalance Frequency", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/admin/rebalancing/frequency?intervalSeconds=300" } } }
+      ]
+    },
+    {
+      "name": "Branch & Services",
+      "item": [
+        { "name": "Get Branches", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/branches" } } },
+        { "name": "Get Branch By ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/branches/1" } } },
+        { "name": "Create Branch", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"name\": \"Main Branch\",\n  \"address\": \"123 Main St\",\n  \"capacity\": 100\n}" }, "url": { "raw": "{{baseUrl}}/api/branches" } } },
+        { "name": "Update Branch", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"name\": \"Main Branch Updated\"\n}" }, "url": { "raw": "{{baseUrl}}/api/branches/1" } } },
+        { "name": "Delete Branch", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/branches/1" } } },
+        { "name": "Get Services", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/services" } } },
+        { "name": "Get Service By Code", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/services/code/ACCOUNT_OPENING" } } },
+        { "name": "Create Service", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"code\": \"ACCOUNT_OPENING\",\n  \"name\": \"Account Opening\",\n  \"description\": \"Open new accounts\"\n}" }, "url": { "raw": "{{baseUrl}}/api/services" } } }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        { "name": "Get My Profile", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{authToken}}"}], "url": { "raw": "{{baseUrl}}/api/user/profile" } } },
+        { "name": "Get User By ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/user/1" } } },
+        { "name": "Update My Profile", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{authToken}}"}], "body": { "mode":"raw", "raw": "{\n  \"fullname\": \"John Doe Jr.\",\n  \"email\": \"john.jr@example.com\"\n}" }, "url": { "raw": "{{baseUrl}}/api/user/profile" } } },
+        { "name": "Check User Exists", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/user/exists/jdoe" } } }
+      ]
+    },
+    {
+      "name": "Queue",
+      "item": [
+        { "name": "Get Queue By Branch", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/queue/branch/1" } } },
+        { "name": "Get Queue By Counter", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/queue/counter/1" } } },
+        { "name": "Get Branch Queue Status", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/queue/branch/1/status" } } },
+        { "name": "Get Counter Queue Status", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/queue/counter/1/status" } } }
+      ]
+    },
+    {
+      "name": "Employee",
+      "item": [
+        { "name": "Call Next", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"branchId\": 1,\n  \"counter\": 2\n}" }, "url": { "raw": "{{baseUrl}}/api/employee/callNext" } } },
+        { "name": "Complete (body)", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"tokenId\": 321\n}" }, "url": { "raw": "{{baseUrl}}/api/employee/complete" } } },
+        { "name": "Get Pending Tokens", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/employee/tokens?employeeId=5" } } },
+        { "name": "Serve Next (param)", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/employee/next?counterId=2" } } },
+        { "name": "Hold Token", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/employee/hold/123" } } },
+        { "name": "Transfer Token", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"tokenId\": 123,\n  \"targetCounter\": 3\n}" }, "url": { "raw": "{{baseUrl}}/api/employee/transfer" } } },
+        { "name": "Complete by ID", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/employee/complete/123" } } },
+        { "name": "Check No-Shows", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/employee/check-no-shows" } } },
+        { "name": "Customer Arrived", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"tokenId\": 123\n}" }, "url": { "raw": "{{baseUrl}}/api/employee/customer-arrived" } } },
+        { "name": "Reinstate Customer (path)", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/employee/reinstate-customer/123" } } },
+        { "name": "Get Held Tokens", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/employee/held-tokens?employeeId=5" } } },
+        { "name": "Get Completed Tokens", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/employee/completed-tokens?employeeId=5" } } },
+        { "name": "Get Cancelled Tokens", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/employee/cancelled-tokens?employeeId=5" } } }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        { "name": "Join Queue", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"userId\": 45,\n  \"branchId\": 1,\n  \"serviceCode\": \"ACCOUNT_OPENING\"\n}" }, "url": { "raw": "{{baseUrl}}/api/customer/join" } } },
+        { "name": "My Tokens", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customer/mytokens/45" } } },
+        { "name": "Token Status", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/customer/status/TKN-0001" } } },
+        { "name": "Cancel Token", "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/customer/cancel/TKN-0001" } } }
+      ]
+    },
+    {
+      "name": "DB",
+      "item": [
+        { "name": "Check Tables", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/db/tables" } } }
+      ]
+    },
+    {
+      "name": "User Management (Admin)",
+      "item": [
+        { "name": "Get All Users", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users" } } },
+        { "name": "Get User By ID", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users/1" } } },
+        { "name": "Update User", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw": "{\n  \"fullname\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"role\": \"ADMIN\",\n  \"branchId\": 1\n}" }, "url": { "raw": "{{baseUrl}}/api/users/1" } } },
+        { "name": "Delete User", "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/users/1" } } }
+      ]
+    }
+  ]
+}

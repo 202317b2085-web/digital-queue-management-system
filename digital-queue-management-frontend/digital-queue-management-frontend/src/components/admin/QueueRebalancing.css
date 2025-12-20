@@ -1,0 +1,407 @@
+:root{
+  /* Palette for a calm banking UI */
+  --dqms-bg-start: #f5f8fc;
+  --dqms-bg-end: #eef6fb;
+  --dqms-accent: #4a90e2; /* pastel blue */
+  --dqms-accent-600: #1f6fbf;
+  --dqms-muted: white; /* soft gray */
+  --dqms-card-bg: #ffffff;
+  --dqms-soft: rgba(74,144,226,0.06);
+  --dqms-shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --dqms-radius: 10px;
+  /* Place your subtle banking background at this path (public folder) */
+  /* --dqms-bg-image: url('/assets/images/banking-bg.jpg'); */
+  --dqms-border: rgba(15,23,42,0.06);
+  --dqms-elev: 0 8px 30px rgba(14,30,60,0.06);
+  --dqms-muted-2: #94a3b8;
+  --dqms-success: #16a34a;
+  --dqms-warning: #f97316;
+  --dqms-danger: #ef4444;
+  /* Button gradients and accents */
+  --dqms-btn-primary-start: #1f6fbf;
+  --dqms-btn-primary-end: #1459a8;
+  --dqms-btn-danger-start: #ff4d4f;
+  --dqms-btn-danger-end: #dc2626;
+  --dqms-btn-default-border: rgba(15,23,42,0.06);
+  --dqms-btn-default-hover: #f8fafc;
+}
+
+/* Page background with subtle image and gradient overlay */
+.dqms-page{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  position: relative;
+  /* min-height: 100vh; */
+  color: #0f172a;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+.dqms-page::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--dqms-bg-image);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
+  opacity: 0.04;
+  pointer-events: none;
+  filter: saturate(0.9) brightness(1.02);
+}
+
+.dqms-header{
+  backdrop-filter: blur(4px);
+  box-shadow: var(--dqms-shadow);
+}
+
+.dqms-nav{
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.dqms-nav > button{
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--dqms-muted);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+.dqms-nav > button[aria-current="true"], .dqms-nav > button:hover{
+  color: var(--dqms-accent-600);
+  background: linear-gradient(90deg, rgba(74,144,226,0.08), rgba(74,144,226,0.02));
+  border-color: rgba(74,144,226,0.12);
+  transform: translateY(-2px);
+}
+
+.dqms-card{
+  border-radius: var(--dqms-radius);
+  box-shadow: var(--dqms-shadow);
+  border: 1px solid var(--dqms-border);
+}
+
+/* Layout helpers */
+.dqms-container{
+  max-width: 2000px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.dqms-grid{
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+.dqms-col-6{ grid-column: span 6; }
+.dqms-col-4{ grid-column: span 4; }
+.dqms-col-3{ grid-column: span 3; }
+.dqms-widget{ padding: 1rem; }
+
+/* Buttons */
+.dqms-btn{
+  border-radius: 8px;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+.dqms-btn:active{ transform: translateY(1px); }
+
+/* Variant colors with strong contrast */
+.dqms-btn-primary{ background: linear-gradient(180deg, var(--dqms-btn-primary-start), var(--dqms-btn-primary-end)); color: #fff; border-color: rgba(31,111,191,0.12); box-shadow: 0 8px 22px rgba(31,111,191,0.10); }
+.dqms-btn-primary:hover{ background: linear-gradient(180deg, var(--dqms-btn-primary-end), var(--dqms-btn-primary-start)); transform: translateY(-1px); }
+
+.dqms-btn-secondary{ background: var(--indigo, #4f46e5); color: #fff; border-color: rgba(79,70,229,0.12); box-shadow: 0 6px 18px rgba(79,70,229,0.06); }
+.dqms-btn-secondary:hover{ filter:brightness(.94); }
+
+.dqms-btn-danger{ background: var(--dqms-danger); color: #fff; border-color: rgba(239,68,68,0.12); box-shadow: 0 6px 18px rgba(239,68,68,0.06); }
+.dqms-btn-danger:hover{ filter:brightness(.94); }
+
+.dqms-btn-warning{ background: var(--dqms-warning); color: #fff; border-color: rgba(249,115,22,0.12); box-shadow: 0 6px 18px rgba(249,115,22,0.06); }
+.dqms-btn-warning:hover{ filter:brightness(.94); }
+
+.dqms-btn-default{ background: #6b7280; color: #fff; border-color: rgba(0,0,0,0.04); }
+.dqms-btn-default:hover{ filter:brightness(.92); }
+
+.dqms-btn-toggle{
+  min-width: 110px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 999px;
+}
+
+/* Focus and accessibility */
+.dqms-btn:focus{ outline: none; box-shadow: 0 0 0 4px rgba(74,144,226,0.14); }
+.dqms-btn:focus-visible{ box-shadow: 0 0 0 6px rgba(74,144,226,0.16); }
+
+/* Forms and inputs */
+input, select, textarea{
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,0.06);
+  padding: 10px 12px;
+  outline: none;
+  transition: box-shadow 140ms ease, border-color 140ms ease, transform 80ms ease;
+  box-shadow: none;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus{
+  border-color: rgba(74,144,226,0.6);
+  box-shadow: 0 6px 18px rgba(74,144,226,0.08);
+}
+
+label{ color: white; }
+
+.dqms-table{
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 14px;
+}
+.dqms-table thead th{
+  background: linear-gradient(180deg, rgba(244,246,248,0.9), rgba(244,246,248,0.8));
+  color: #0f172a;
+  font-weight: 700;
+  padding: 12px 12px;
+  text-align: center;
+  border-bottom: 1px solid rgba(15,23,42,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: 13px; /* reduced header font size for compactness */
+}
+.dqms-table tbody td{
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  font-size: 13px; /* reduced cell font size for better density */
+  vertical-align: middle;
+}
+.dqms-table tbody tr:hover{ background: rgba(74,144,226,0.02); }
+.dqms-table tbody tr:nth-child(odd){ background: transparent; }
+.dqms-table tbody tr:nth-child(even){ background: rgba(15,23,42,0.01); }
+
+.dqms-table .dqms-empty{ padding: 28px 12px; color: var(--dqms-muted-2); }
+
+.dqms-mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace; font-weight: 800;}
+
+/* Modal */
+.dqms-modal{ background: rgba(4,6,11,0.45); }
+.dqms-modal-content{
+  border-radius: 12px;
+  max-width: 820px;
+  box-shadow: 0 20px 50px rgba(2,6,23,0.3);
+}
+
+/* Small refinements for small screens (desktop-first layout tuned) */
+@media (max-width: 1024px){
+  .dqms-header{ padding-left: 18px; padding-right: 18px; }
+  .dqms-card{ margin: 0 8px; }
+  .dqms-nav{ gap: 0.4rem; }
+}
+
+/* utility touches */
+.dqms-card h2{ color: white; }
+.dqms-card .font-semibold{ color: #243b53; }
+
+/* subtle focus ring for accessibility */
+button:focus{ box-shadow: 0 8px 20px rgba(9,30,66,0.08); outline: none; }
+
+/* Compact controls specific to Queue Rebalancing page */
+.rebalancing .dqms-btn{
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1;
+  min-height: 32px;
+  margin: 0;
+  max-width: 350px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+/* Compact action buttons used inside the rebalancing table rows */
+.rebalancing .qr-action-btn,
+.rebalancing table td .qr-action-btn{
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  min-width: 56px !important;
+  max-width: 110px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Wider control buttons (e.g., REBALANCE NOW / TRIGGER REBALANCE) */
+.rebalancing .qr-wide-btn{
+  min-width: 220px !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.rebalancing .dqms-btn-toggle{
+  min-width: 70px;
+  padding: 6px 8px;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+/* Frequency select and other controls smaller */
+.rebalancing select, .rebalancing input, .rebalancing textarea{
+  font-size: 13px;
+  padding: 7px 10px;
+  height: 36px;
+  /* keep selects compact and prevent stretching */
+  max-width: 620px;
+}
+.rebalancing .px-6{ padding-left:8px !important; padding-right:8px !important; }
+.rebalancing .px-3{ padding-left:6px !important; padding-right:6px !important; }
+
+/* Make sure the toggle text is centered and compact */
+.rebalancing .dqms-btn-toggle{ text-align: center; }
+
+/* reduce specific width for frequency select field */
+.rebalancing select{ width: 260px; max-width: 80%; }
+
+/* align trigger buttons closer together */
+.rebalancing .flex.gap-4{ gap: 8px; }
+
+
+.rebalancing {
+   margin-top: 20px;
+}
+
+/* Stronger, high-contrast styles for modal and action buttons */
+.dqms-modal-content .dqms-btn-danger{
+  background: linear-gradient(180deg, var(--dqms-btn-danger-start), var(--dqms-btn-danger-end));
+  color: #fff;
+  border-color: rgba(220,38,38,0.20);
+  box-shadow: 0 10px 30px rgba(220,38,38,0.16);
+  padding: 10px 14px;
+  font-weight: 800;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.dqms-modal-content .dqms-btn-danger:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(220,38,38,0.18);
+  filter: brightness(.96);
+}
+.dqms-modal-content .dqms-btn-default{
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid var(--dqms-btn-default-border);
+  box-shadow: 0 6px 16px rgba(2,6,23,0.06);
+  padding: 10px 14px;
+  font-weight: 700;
+  transition: background 120ms ease, transform 120ms ease;
+}
+.dqms-modal-content .dqms-btn-default:hover{
+  background: var(--dqms-btn-default-hover);
+  transform: translateY(-1px);
+}
+
+/* Make inline action buttons (table rows) have stronger contrast */
+.rebalancing .dqms-btn-secondary{ background: linear-gradient(180deg,#5b21b6,#4f46e5); border-color: rgba(79,70,229,0.14); box-shadow: 0 6px 14px rgba(79,70,229,0.06); }
+.rebalancing .dqms-btn-danger{ background: linear-gradient(180deg,#ef4444,#dc2626); border-color: rgba(239,68,68,0.14); box-shadow: 0 6px 14px rgba(239,68,68,0.06); }
+.rebalancing .dqms-btn-secondary:hover, .rebalancing .dqms-btn-danger:hover{ transform: translateY(-1px); }
+
+/* Ensure disabled buttons remain visibly distinct but muted */
+.dqms-btn[disabled], .dqms-btn:disabled{ opacity: 0.5; filter: none; box-shadow: none; }
+
+/* --- Dark/transparent card + table overrides for QueueRebalancing page --- */
+/* Make the main page background fixed and full-screen for a dramatic backdrop */
+.dqms-page{ background-attachment: fixed !important; }
+
+/* Cards: remove solid white background, soften borders and ensure white text */
+.dqms-card{
+  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32));
+  box-shadow: none !important;
+  border-color: rgba(255,255,255,0.08) !important;
+  color: #ffffff !important;
+}
+
+.dqms-card h2,
+.dqms-card .font-semibold,
+.dqms-card span,
+.dqms-card label,
+.dqms-card li,
+.dqms-card p,
+.dqms-card a{
+  color: #ffffff !important;
+  font-size: 18px;
+}
+
+/* Inputs inside cards should be slightly translucent so they remain usable */
+.dqms-card input,
+.dqms-card select,
+.dqms-card textarea{
+  background: rgba(255,255,255,0.04) !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+
+/* Table styling: transparent background, white text, and subtle separators */
+.dqms-table thead th{
+  background: rgba(0,0,0,0.32) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+.dqms-table tbody td{
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255,255,255,0.04) !important;
+  background: transparent !important;
+}
+
+.dqms-table tbody tr:nth-child(even){ background: rgba(255,255,255,0.02) !important; }
+.dqms-table tbody tr:hover{ background: rgba(255,255,255,0.04) !important; }
+
+/* Header should also be transparent/overlayed when on this page */
+.dqms-header{
+  background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.10)) !important;
+  color: #ffffff !important;
+}
+.dqms-header h1, .dqms-header button{ color: #ffffff !important; }
+
+/* Reduce any remaining bright utility color usage inside the rebalancing area */
+.rebalancing .text-gray-700, .rebalancing .text-gray-800, .rebalancing .text-gray-600{
+  color: #ffffff !important;
+  font-size: 17px;
+}
+
+/* Make modal overlay text still readable (leave modal content white) */
+.dqms-modal .dqms-modal-content{ background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32)); color: #0f172a; }
+
+/* small tweak to ensure legibility of table when no data */
+.dqms-table .dqms-empty{ color: rgba(255,255,255,0.7) !important; }
+
+/* Ensure input and textarea placeholders are visible on dark/translucent cards */
+.dqms-card input::placeholder,
+.dqms-card textarea::placeholder,
+.rebalancing input::placeholder,
+.rebalancing textarea::placeholder{
+  color: rgba(255,255,255,0.65) !important;
+  opacity: 1 !important;
+}
+
+/* Transparent select helper for frequency dropdown */
+.transparent-select{
+  background: transparent !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.08) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+.transparent-select:focus{
+  box-shadow: 0 6px 18px rgba(74,144,226,0.08) !important;
+  border-color: rgba(74,144,226,0.6) !important;
+}
+.transparent-select option{
+  background: rgba(0,0,0,0.48) !important;
+  color: #ffffff !important;
+}

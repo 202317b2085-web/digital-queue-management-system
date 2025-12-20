@@ -1,0 +1,53 @@
+-- Verification script for counter integer conversion
+-- Run this to verify table structures and current counter values
+
+-- 1. Check TOKENS table structure
+DESCRIBE TOKENS;
+
+-- 2. Check COUNTER column details
+SELECT COLUMN_NAME, DATA_TYPE, NULLABLE 
+FROM USER_TAB_COLUMNS 
+WHERE TABLE_NAME = 'TOKENS' AND COLUMN_NAME = 'COUNTER';
+
+-- 3. Check distinct counter values in TOKENS
+SELECT DISTINCT COUNTER FROM TOKENS WHERE COUNTER IS NOT NULL ORDER BY COUNTER;
+
+-- 4. Count tokens by counter
+SELECT COUNTER, COUNT(*) as token_count 
+FROM TOKENS 
+WHERE COUNTER IS NOT NULL 
+GROUP BY COUNTER 
+ORDER BY COUNTER;
+
+-- 5. Check REBALANCING_HISTORY table structure
+DESCRIBE REBALANCING_HISTORY;
+
+-- 6. Check if counter name columns exist in REBALANCING_HISTORY
+SELECT COLUMN_NAME, DATA_TYPE, NULLABLE 
+FROM USER_TAB_COLUMNS 
+WHERE TABLE_NAME = 'REBALANCING_HISTORY' 
+AND COLUMN_NAME IN ('FROM_COUNTER_NAME', 'TO_COUNTER_NAME');
+
+-- 7. Check rebalancing history counter values
+SELECT FROM_COUNTER, TO_COUNTER, COUNT(*) as count 
+FROM REBALANCING_HISTORY 
+GROUP BY FROM_COUNTER, TO_COUNTER 
+ORDER BY FROM_COUNTER, TO_COUNTER;
+
+-- 8. Check ASSIGNED_COUNTER field in TOKENS
+SELECT COLUMN_NAME, DATA_TYPE, NULLABLE 
+FROM USER_TAB_COLUMNS 
+WHERE TABLE_NAME = 'TOKENS' AND COLUMN_NAME = 'ASSIGNED_COUNTER';
+
+-- 9. Sample token data with counter fields
+SELECT TOKEN_NUMBER, COUNTER, ASSIGNED_COUNTER, STATUS 
+FROM TOKENS 
+WHERE ROWNUM <= 10;
+
+-- 10. Check for any remaining string counters with "Counter-" prefix
+SELECT COUNT(*) as string_counter_count 
+FROM TOKENS 
+WHERE COUNTER IS NOT NULL AND COUNTER LIKE '%Counter%';
+
+-- End of verification script
+COMMIT;

@@ -1,0 +1,161 @@
+/* =========================================
+   DQMS STYLE IMPORTS
+   Master stylesheet that imports all CSS
+   ========================================= */
+
+@import url('./theme.css');
+@import url('./dashboard.css');
+@import url('./navbar-auth.css');
+@import url('./components/_profile.css');
+
+/* Additional global adjustments */
+
+body {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--neutral-100) 100%);
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* =========================================
+   PAGE TRANSITIONS
+   ========================================= */
+
+.page-container {
+  animation: fadeIn var(--transition-base);
+}
+
+.page-enter {
+  animation: slideUp var(--transition-base);
+}
+
+/* =========================================
+   SCROLLBAR STYLING
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-dark), var(--secondary-dark));
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-color: linear-gradient(180deg, var(--primary-color), var(--secondary-color)) var(--bg-secondary);
+  scrollbar-width: thin;
+}
+
+/* =========================================
+   FOCUS STYLES FOR ACCESSIBILITY
+   ========================================= */
+
+*:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px dashed var(--primary-color);
+  outline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* =========================================
+   PRINT STYLES
+   ========================================= */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .navbar,
+  .navbar-toggle,
+  .auth-background {
+    display: none;
+  }
+
+  .tile,
+  .card,
+  .panel {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+
+  button,
+  .btn {
+    border: 1px solid #999;
+  }
+}
+
+/* =========================================
+   DARK MODE SUPPORT (Future)
+   ========================================= */
+
+@media (prefers-color-scheme: dark) {
+  /* This is a placeholder for future dark mode support */
+  /* You can extend this section to create dark theme variants */
+}
+
+/* =========================================
+   REDUCED MOTION SUPPORT
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   HIGH CONTRAST MODE SUPPORT
+   ========================================= */
+
+@media (prefers-contrast: more) {
+  .tile,
+  .card,
+  .panel {
+    border-width: 2px;
+  }
+
+  .btn,
+  button {
+    border: 2px solid;
+  }
+
+  .badge {
+    border: 1px solid currentColor;
+  }
+}

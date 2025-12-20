@@ -1,0 +1,17 @@
+[
+  { "counter": "Counter-1", "tokenNumber": "T1764331490868", "status": "COMPLETED", "queueLength": 3 },
+  { "counter": "Counter-3", "tokenNumber": "T1764336652550", "status": "ACTIVE", "queueLength": 3 },
+  { "counter": "Counter-3", "tokenNumber": "T1764336688272", "status": "HOLD", "queueLength": 3 },
+  { "counter": "Counter-2", "tokenNumber": "T1764336700279", "status": "HOLD", "queueLength": 3 },
+  { "counter": "Counter-1", "tokenNumber": "T1764952830675", "status": "COMPLETED", "queueLength": 5 },
+  { "counter": "Counter-2", "tokenNumber": "T1764953160471", "status": "CANCELLED", "queueLength": 4 },
+  { "counter": "Counter-1", "tokenNumber": "T1764953721039", "status": "HOLD", "queueLength": 3 },
+  { "counter": "Counter-3", "tokenNumber": "T1764954079100", "status": "COMPLETED", "queueLength": 1 },
+  { "counter": "Counter-2", "tokenNumber": "T1764954308767", "status": "COMPLETED", "queueLength": 2 },
+  { "counter": "Counter-3", "tokenNumber": "T1764954458591", "status": "HOLD", "queueLength": 1 },
+  { "counter": "Counter-1", "tokenNumber": "T1765045065870", "status": "HOLD", "queueLength": 3 },
+  { "counter": "Counter-1", "tokenNumber": "T1765046899433", "status": "COMPLETED", "queueLength": 1 },
+  { "counter": "Counter-3", "tokenNumber": "T1765046906298", "status": "WAITING", "queueLength": 4 },
+  { "counter": "Counter-2", "tokenNumber": "T1764330846033", "status": "ACTIVE", "queueLength": 5 },
+  { "counter": "Counter-1", "tokenNumber": "T1764393112256", "status": "COMPLETED", "queueLength": 5 }
+]

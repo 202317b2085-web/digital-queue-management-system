@@ -1,0 +1,123 @@
+:root{
+  --bg: #fbfdff;
+  --soft-pink: #ffe7ef;
+  --soft-blue: #e8f2ff;
+  --soft-green: #e9f7ea;
+  --muted: #6b7280;
+  --muted-2: #9aa4b2;
+  --text: #24303f;
+  --accent: #3b82f6;
+  --card-gradient: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,252,255,0.99));
+  --radius: 14px;
+  --shadow-soft: 0 10px 30px rgba(35,50,70,0.06);
+  --shadow-subtle: 0 4px 12px rgba(35,50,70,0.04);
+  --inset-highlight: rgba(255,255,255,0.6);
+  --transition: 200ms cubic-bezier(.2,.9,.3,1);
+}
+
+.branch-details{
+  /* background image is provided inline via component style; keep fallback transparent */
+  background: transparent;
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding: 2.25rem;
+  min-height: 100%;
+}
+
+/* center content and constrain width for better readability */
+.branch-details > .container{ max-width:1200px; margin:0 auto; }
+
+.branch-details .bd-title{
+  font-weight:800;
+  letter-spacing: -0.02em;
+  color: rgba(255,255,255,0.95);
+  font-size: 1.375rem;
+}
+
+.branch-details .bd-card{
+  background: rgba(255,255,255,0.04); /* subtle transparent card */
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(3,6,12,0.6);
+  padding: 1.5rem;
+  transition: box-shadow var(--transition), transform var(--transition);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.branch-details .bd-card:hover{box-shadow: 0 18px 40px rgba(3,6,12,0.7); transform: translateY(-2px);}
+
+.branch-details h4{color:rgba(255,255,255,0.85); font-weight:700; margin-bottom:0.35rem}
+
+.bd-meta{ display:flex; gap:1rem; align-items:center; color:rgba(255,255,255,0.75); font-size:0.95rem }
+
+.bd-field-label{ display:block; font-size:0.82rem; color:rgba(255,255,255,0.75); margin-bottom:0.35rem }
+.bd-field-value{ font-size:1rem; color:rgba(255,255,255,0.95); font-weight:600 }
+
+.bd-input, .bd-textarea{
+  width:100%;
+  padding:0.75rem 1rem;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  box-shadow: none;
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  color: rgba(255,255,255,0.95);
+  font-size:0.98rem;
+}
+.bd-input::placeholder, .bd-textarea::placeholder{ color: rgba(255,255,255,0.6) }
+.bd-input:focus, .bd-textarea:focus{
+  outline:none;
+  border-color: rgba(59,130,246,0.95);
+  box-shadow: 0 10px 30px rgba(59,130,246,0.08);
+  transform: translateY(-2px);
+}
+
+.bd-error{ color:#b91c1c; font-size:0.85rem; margin-top:0.4rem }
+
+.bd-form-heading{font-size:1.05rem; color:rgba(255,255,255,0.95); margin-bottom:0.75rem}
+
+.bd-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:0.5rem; padding:0.6rem 1rem; border-radius:12px; font-weight:700; cursor:pointer;
+  border:none; transition:all var(--transition); box-shadow: none;
+  font-size:0.95rem;
+}
+.bd-btn:disabled{opacity:0.55; cursor:not-allowed; transform:none}
+
+.bd-btn-primary{ background: linear-gradient(90deg,#2b6ef6,#5b3bd6); color:#ffffff; border:1px solid rgba(16,78,160,0.12) }
+.bd-btn-primary:hover{ box-shadow: 0 12px 34px rgba(43,110,246,0.12); transform: translateY(-3px); }
+
+.bd-btn-secondary{ background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.9); border:1px solid rgba(255,255,255,0.06) }
+.bd-btn-secondary:hover{ box-shadow: 0 10px 28px rgba(15,23,42,0.06); transform: translateY(-2px); }
+
+.bd-btn-danger{ background: linear-gradient(90deg, rgba(255,176,176,0.12), rgba(255,176,176,0.06)); color:#fff; border:1px solid rgba(255,176,176,0.12) }
+.bd-btn-danger:hover{ box-shadow: 0 12px 30px rgba(255,176,176,0.06); transform: translateY(-3px); }
+
+.bd-btn-success{ background: linear-gradient(90deg, rgba(144,238,144,0.12), rgba(144,238,144,0.06)); color:#fff; border:1px solid rgba(144,238,144,0.06) }
+.bd-btn-cancel{ background: transparent; border:1px solid rgba(255,255,255,0.06); color:rgba(255,255,255,0.85)}
+
+
+.branch-details .grid{gap:1.25rem}
+
+/* actions area */
+.bd-actions{ display:flex; gap:0.75rem; align-items:center }
+.bd-actions .bd-btn{ box-shadow:none }
+
+/* subtle divider for card footer */
+.bd-divider{ border-top:1px solid rgba(36,48,63,0.04); margin-top:1rem; padding-top:1rem }
+
+/* Layout / responsiveness tweaks */
+@media (max-width:1024px){
+  .branch-details{ padding:1.25rem }
+  .branch-details > .container{ padding:0 0.5rem }
+}
+
+@media (max-width:768px){
+  .branch-details .bd-card{ padding:1rem }
+  .bd-input, .bd-textarea{ font-size:0.95rem }
+  .bd-actions{ flex-direction:column-reverse }
+  .bd-actions .bd-btn{ width:100% }
+}
+
+/* Small helpers to keep buttons even in flex */
+.bd-flex-1{flex:1}

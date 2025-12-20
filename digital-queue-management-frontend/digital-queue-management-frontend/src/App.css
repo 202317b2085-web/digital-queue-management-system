@@ -1,0 +1,303 @@
+
+@import './styles/index.css';
+
+/* =========================================
+  APP COMPONENT STYLES
+  Modern Light Theme with DQMS Design
+  ========================================= */
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* soft, professional gradient background (shows behind the token card) */
+  background: linear-gradient(135deg, #f5f8ff 0%, #eef6fb 40%, #f7fbff 100%);
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.App::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(26, 115, 232, 0.12) 0%, transparent 65%);
+  border-radius: 50%;
+  animation: float 15s ease-in-out infinite;
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.App::after {
+  content: '';
+  position: fixed;
+  bottom: -20%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(3, 169, 244, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 18s ease-in-out infinite reverse;
+  filter: blur(36px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.App-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  /* keep content transparent so the app background shows through (token card has its own white background) */
+  background: transparent;
+}
+
+.App-main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   ROUTE TRANSITIONS
+   ========================================= */
+
+.route-container {
+  animation: fadeIn var(--transition-base);
+}
+
+/* Protected Route Loading */
+.protected-route-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--bg-secondary);
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.loading-spinner-icon {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+}
+
+.loading-spinner-text {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* =========================================
+   LAYOUT WRAPPERS
+   ========================================= */
+
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-navbar {
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.app-main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 60px);
+}
+
+.app-sidebar {
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  max-height: calc(100vh - 60px);
+}
+
+.app-content {
+  background: transparent;
+  overflow-y: auto;
+}
+
+/* =========================================
+   EMPTY STATE STYLES
+   ========================================= */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.5;
+}
+
+.empty-state-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-state-message {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+  max-width: 400px;
+}
+
+/* =========================================
+   ERROR STATE STYLES
+   ========================================= */
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+.error-state-icon {
+  font-size: 4rem;
+  color: var(--danger-color);
+  margin-bottom: var(--spacing-lg);
+}
+
+.error-state-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--danger-color);
+  margin-bottom: var(--spacing-md);
+}
+
+.error-state-message {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.error-state-code {
+  background: var(--bg-primary);
+  border: 1px solid var(--danger-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--danger-color);
+  margin-bottom: var(--spacing-lg);
+  overflow-x: auto;
+}
+
+/* =========================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================= */
+
+@media (max-width: 1024px) {
+  .app-sidebar-layout {
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-sidebar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app-sidebar {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 60px;
+    width: 100%;
+    max-height: calc(100vh - 60px);
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    z-index: 99;
+  }
+
+  .app-sidebar.active {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .empty-state,
+  .error-state {
+    padding: var(--spacing-lg);
+    min-height: 250px;
+  }
+
+  .empty-state-icon,
+  .error-state-icon {
+    font-size: 3rem;
+  }
+
+  .empty-state-title,
+  .error-state-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* =========================================
+   BACKGROUND ANIMATIONS
+   ========================================= */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-30px) translateX(20px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

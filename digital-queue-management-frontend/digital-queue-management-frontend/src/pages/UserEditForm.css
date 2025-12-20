@@ -1,0 +1,384 @@
+/* User Edit Form Container */
+.user-edit-form-container {
+  max-width: 2300px;
+  padding: 2.5rem;
+}
+
+/* Form Header */
+.form-header {
+  margin-bottom: 2rem;
+}
+
+.form-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  margin: 0 0 0.5rem 0;
+}
+
+.form-header .subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  margin: 0;
+}
+
+/* Alert Messages */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-error {
+  background-color: #fee;
+  color: #c33;
+  border-left: 4px solid #c33;
+}
+
+.alert-success {
+  background-color: #efe;
+  color: #3c3;
+  border-left: 4px solid #3c3;
+}
+
+.alert-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.alert-message {
+  flex: 1;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.alert-close:hover {
+  opacity: 1;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background: transparent;
+  border-radius: 12px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-state p {
+  color: #666;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Form Styles */
+.user-edit-form {
+  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32));
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(3,6,12,0.6);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group:last-of-type {
+  margin-bottom: 2rem;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 0.5rem;
+}
+
+.optional {
+  color: #999;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* Input Styles */
+.form-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.95);
+}
+
+.form-input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.06);
+}
+
+.form-input:disabled {
+  background-color: rgba(255,255,255,0.02);
+  color: rgba(255,255,255,0.6);
+  cursor: not-allowed;
+}
+
+.input-error {
+  border-color: rgba(255,155,155,0.32);
+  background-color: rgba(255,155,155,0.04);
+}
+
+.input-error:focus {
+  box-shadow: 0 0 0 6px rgba(255,155,155,0.06);
+  border-color: rgba(255,155,155,0.4);
+}
+
+/* Error Message */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #d32f2f;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.error-icon {
+  font-size: 1rem;
+}
+
+/* Field Hint */
+.field-hint {
+  font-size: 0.8rem;
+  color: white;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  width: 250px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2b6ef6 0%, #5b3bd6 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(43,110,246,0.12);
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.95);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: rgba(255,255,255,0.06);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Info Box */
+.info-box {
+  background: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.32));
+  border-left: 4px solid rgba(91,59,214,0.12);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.info-box h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  margin: 0 0 1rem 0;
+}
+
+.info-box ul {
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style-type: none;
+}
+
+.info-box li {
+  position: relative;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 0.5rem;
+  padding-left: 1rem;
+}
+
+.info-box li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 2px; /* tighten vertical offset so the symbol sits closer to the line */
+  color: rgba(91,59,214,0.9);
+  font-weight: bold;
+}
+
+/* Reduce top spacing for alert icons/close symbol to tighten header appearance */
+.alert-icon { margin-top: 0; line-height: 1; }
+.alert-close { margin-top: 0; line-height: 1; }
+
+.info-box li:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .user-edit-form-container {
+    padding: 1rem;
+  }
+
+  .user-edit-form {
+    padding: 1.5rem;
+  }
+
+  .form-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-edit-form-container {
+    padding: 0.5rem;
+  }
+
+  .user-edit-form {
+    padding: 1rem;
+  }
+
+  .form-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .form-header .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+  }
+
+  .form-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Transparent select helper for UserEditForm role dropdown */
+.transparent-select{
+  background: transparent !important;
+  color: rgba(255,255,255,0.95) !important;
+  border-color: rgba(255,255,255,0.08) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+.transparent-select:focus{
+  outline: none !important;
+  box-shadow: 0 6px 18px rgba(102,126,234,0.08) !important;
+  border-color: rgba(102,126,234,0.6) !important;
+}
+.transparent-select option{
+  background: rgba(0,0,0,0.48) !important;
+  color: rgba(255,255,255,0.95) !important;
+}
+
+/* Fallback for some native select renderers on Windows/Chromium */
+select.transparent-select::-ms-expand{ display: block; }

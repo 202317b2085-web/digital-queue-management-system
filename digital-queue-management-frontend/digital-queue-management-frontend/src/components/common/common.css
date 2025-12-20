@@ -1,0 +1,55 @@
+/* Shared common UI classes for admin */
+@import '../../styles/admin-variables.css';
+
+.btn {
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary-500), var(--primary-700));
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-ghost {
+  background: white;
+  border: 1px solid #e6e6e6;
+  color: var(--text-900);
+}
+
+.btn-back {
+  padding: 0.5rem 0.85rem;
+  background: linear-gradient(90deg, var(--primary-500), var(--primary-700));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.badge-admin { background: var(--badge-admin-bg); color: var(--badge-admin-color); }
+.badge-employee { background: var(--badge-employee-bg); color: var(--badge-employee-color); }
+.badge-customer { background: var(--badge-customer-bg); color: var(--badge-customer-color); }
+
+.container-centered {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 2rem;
+}

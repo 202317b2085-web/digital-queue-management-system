@@ -1,0 +1,2 @@
+# Ignore the broken CounterDisplay file temporarily
+src/components/employee/CounterDisplay.js

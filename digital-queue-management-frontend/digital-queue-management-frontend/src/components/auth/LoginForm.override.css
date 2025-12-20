@@ -1,0 +1,38 @@
+/* Override styles for LoginForm: make form text black without editing existing CSS files */
+
+/* Target headings, labels, input text, placeholders and helper text inside the auth card */
+.auth-card,
+.auth-card h2,
+.auth-card .lead,
+.auth-card .form-label,
+.auth-card .form-error,
+.auth-card .auth-footer,
+.auth-card .auth-footer a,
+.auth-card .brand-logo {
+  color: #000000 !important;
+}
+
+.auth-card .form-input,
+.auth-card input,
+.auth-card textarea,
+.auth-card select {
+  color: #000000 !important;
+}
+
+/* Placeholder text (most browsers) */
+.auth-card ::-webkit-input-placeholder { color: #000000 !important; opacity: 1 !important; }
+.auth-card ::-moz-placeholder { color: #000000 !important; opacity: 1 !important; }
+.auth-card :-ms-input-placeholder { color: #000000 !important; opacity: 1 !important; }
+.auth-card :-moz-placeholder { color: #000000 !important; opacity: 1 !important; }
+
+/* Links inside the auth card should also be black (unless visually problematic) */
+.auth-card a { color: #000000 !important; }
+
+/* Keep button colors unchanged; only ensure text inside buttons is not forced to white */
+.auth-card .btn,
+.auth-card .btn-submit {
+  color: inherit !important;
+}
+
+/* Small tweak: ensure svg/icon color follows text color where applicable */
+.auth-card svg { color: #000000 !important; }

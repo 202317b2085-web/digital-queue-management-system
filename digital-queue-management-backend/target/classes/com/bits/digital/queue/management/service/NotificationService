@@ -1,0 +1,17 @@
+package com.bits.digital.queue.management.service;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class NotificationService {
+
+    public void sendEmail(String to, String subject, String message) {
+        // (Optional) Integrate email API like JavaMailSender here
+        System.out.println("Email sent to " + to + " with subject: " + subject);
+    }
+
+    public void sendBrowserNotification(String message) {
+        // Placeholder for WebSocket or push notification integration
+        System.out.println("Browser notification: " + message);
+    }
+}

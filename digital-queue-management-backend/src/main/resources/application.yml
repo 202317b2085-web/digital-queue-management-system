@@ -1,0 +1,57 @@
+# Application configuration for Digital Queue Management
+# Update the datasource settings to match your environment (Oracle, Postgres, MySQL, etc.)
+
+spring:
+  application:
+    name: digital-queue-management
+  datasource:
+    # Oracle (adjust host/port/service and credentials)
+    url: jdbc:oracle:thin:@//localhost:1521/XEPDB1
+    username: dqms_users
+    password: dqms_password
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      # Use Flyway for schema management; set to 'none' so Hibernate doesn't try to create/drop objects
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+  websocket:
+    enabled: true
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+# JWT secret used by AuthService (replace with a secure value in production)
+app:
+  jwt:
+    secret: "replace-this-with-a-secure-secret"
+
+# Queue Management Configuration
+queue:
+  rebalance:
+    # Enable automatic queue rebalancing (true/false)
+    enabled: true
+    # Interval in seconds for auto rebalancing
+    interval-seconds: 10
+
+  # No-show timeout in seconds (default: 5 minutes = 300 seconds)
+  # If a customer is called for service and hasn't arrived after this time,
+  # they will be put on hold and service will continue with the next customer
+  no-show:
+    timeout-seconds: 300
+
+  # Reinsertion settings
+  reinsertion:
+    # Target position (1-based) where late-arriving customers are reinserted
+    position: 7
+
+# Logging
+logging:
+  level:
+    root: INFO
+    "org.hibernate.SQL": DEBUG

@@ -1,0 +1,439 @@
+/* Scoped styles for Employee Dashboard component */
+.employee-dashboard {
+  --primary-1: #2b6cb0; /* blue */
+  --primary-2: #805ad5; /* indigo/purple */
+  --primary-3: #38a169; /* green */
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+.employee-dashboard .bg-white {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  background: transparent !important;
+}
+
+.employee-dashboard .ed-header {
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.4px;
+}
+
+.employee-dashboard .ed-nav button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 12px rgba(15,23,42,0.06);
+}
+
+.employee-dashboard .ed-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+}
+
+.employee-dashboard .ed-nav button {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,255,0.9));
+  border: 1px solid rgba(15,23,42,0.04);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #111827;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.employee-dashboard .ed-nav button:hover{ transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+
+.employee-dashboard .ed-nav button[title="Refresh"]{ background: linear-gradient(90deg,var(--primary-1), #60a5fa); color: white; }
+
+.employee-dashboard .triple-btn {
+  min-width: 160px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 10px 20px rgba(15,23,42,0.08);
+  text-align: center;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.employee-dashboard .triple-btn:active{ transform: translateY(1px); }
+
+.employee-dashboard .hold-btn{
+  background: linear-gradient(135deg,var(--primary-2), #FF8A65);
+  color:#fff;
+}
+.employee-dashboard .complete-btn{
+  background: linear-gradient(135deg,#48BB78,var(--primary-3));
+  color:#fff;
+}
+.employee-dashboard .next-btn{
+  background: linear-gradient(135deg,var(--primary-1), #F56565);
+  color:#fff;
+}
+
+.employee-dashboard .ed-card {
+  padding: 28px;
+  border-radius: 14px;
+  background: transparent !important;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header */
+.employee-dashboard h1 {
+  font-size: 2.1rem;
+  letter-spacing: -0.6px;
+  color: #0f172a;
+}
+
+/* Now Serving box refinements */
+.employee-dashboard .now-serving-box {
+  background: transparent !important;
+}
+.employee-dashboard .now-serving-box p.text-5xl,
+.employee-dashboard .now-serving-box .text-5xl{
+  font-size: 2.5rem !important;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  color: #d7dd14 !important;
+}
+.employee-dashboard .now-serving-box p.font-bold{ font-weight: 800; }
+
+/* NOW SERVING section text sizing */
+.employee-dashboard .now-serving-box p.text-sm {
+  font-size: 1.5rem !important;
+  line-height: 2;
+}
+
+.topic {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 50px;
+  color: white;
+}
+
+.employee-dashboard .now-serving-box p.text-lg {
+  font-size: 2rem !important;
+}
+
+/* Action buttons grouping */
+.employee-dashboard .action-buttons-container .triple-btn{ min-width: 180px; padding: 14px 28px; }
+
+/* Statistics card - professional styling with centered layout */
+.employee-dashboard .ed-card h2 { 
+  font-size: 2.2rem; 
+  margin-bottom: 32px;
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.employee-dashboard .ed-card .space-y-6 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.employee-dashboard .ed-card .space-y-6 .flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(59,130,246,0.03));
+  border: 1px solid rgba(59,130,246,0.08);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.employee-dashboard .ed-card .space-y-6 .flex:hover {
+  background: linear-gradient(90deg, rgba(59,130,246,0.06), rgba(59,130,246,0.08));
+  border-color: rgba(59,130,246,0.15);
+  box-shadow: 0 8px 20px rgba(59,130,246,0.08);
+  transform: translateY(-2px);
+}
+
+.employee-dashboard .ed-card .space-y-6 .flex > span:first-child {
+  color: white;
+  font-weight: 700;
+  font-size: 1.20rem;
+  letter-spacing: -0.2px;
+}
+
+.employee-dashboard .ed-card .space-y-6 .flex > span:last-child {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #d7dd14;
+  letter-spacing: -0.4px;
+  text-align: right;
+  min-width: 100px;
+}
+
+/* Queue preview card styling */
+.employee-dashboard .queue-preview {
+  background: transparent !important;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 2300px; /* substantially larger so content can extend right */
+  padding: 44px 56px !important;
+  margin: 24px auto !important;
+  box-shadow: 0 22px 56px rgba(15,23,42,0.07);
+}
+
+.employee-dashboard .queue-preview h2 {
+  font-size: 2.2rem;
+  margin-bottom: 36px;
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Queue preview token card */
+.employee-dashboard .queue-preview .space-y-6 {
+  display: grid;
+  /* increase column width so the row reaches further right */
+  grid-template-columns: repeat(3, 690px);
+  justify-content: space-between; /* spread tokens across the available width */
+  gap: 48px;
+  width: 100%;
+  margin: 0;
+}
+
+.employee-dashboard .token-card {
+  padding: 40px 48px !important;
+  background: transparent !important;
+  border-left: 8px solid rgba(43, 108, 176, 0.94) !important;
+  border-radius: 14px !important;
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: 0 10px 28px rgba(15,23,42,0.07);
+  width: 560px; /* larger card to extend to the right */
+  max-width: 600px;
+}
+
+.employee-dashboard .token-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(43, 108, 176, 0.15);
+  border-left-color: rgba(43, 108, 176, 1);
+}
+
+.employee-dashboard .token-card .space-y-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.employee-dashboard .token-card .flex {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  gap: 12px;
+}
+
+.employee-dashboard .token-card .flex span:first-child {
+  color: #6b7280;
+  font-weight: 550;
+  font-size: 1.5rem;
+  min-width: 140px;
+}
+
+.employee-dashboard .token-card .flex span:last-child {
+  color: var(--primary-1);
+  font-weight: 700;
+  font-size: 1.0rem;
+  text-align: right;
+}
+
+/* Queue Length text - centered */
+.employee-dashboard .queue-preview > p {
+  display: block !important;
+  text-align: center;
+  width: 100%;
+  margin: 20px auto 0;
+  /* ensure paragraph spans any grid and is centered */
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: #475569;
+  font-weight: 700;
+}
+
+/* Smaller utility tweaks */
+.employee-dashboard .text-gray-600{ color: white; }
+.employee-dashboard .text-gray-800{ color: white; }
+.employee-dashboard .rounded-lg{ border-radius: 12px; }
+
+/* Responsive tweaks */
+@media (max-width: 1200px) {
+  .employee-dashboard .queue-preview .space-y-6 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .employee-dashboard .grid { grid-template-columns: 1fr !important; }
+  .employee-dashboard .now-serving-box .text-5xl { font-size: 3rem !important; }
+  .employee-dashboard .ed-nav { flex-wrap: wrap; }
+  .employee-dashboard .queue-preview .space-y-6 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    /* justify-items: center; */
+  }
+  .employee-dashboard .queue-preview {
+    padding: 28px !important;
+  }
+  .employee-dashboard .token-card {
+    width: auto;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 700px) {
+  .employee-dashboard .grid { grid-template-columns: 1fr !important; }
+  .employee-dashboard .now-serving-box .text-5xl { font-size: 3rem !important; }
+  .employee-dashboard .ed-nav { flex-wrap: wrap; }
+  .employee-dashboard .queue-preview .space-y-6 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .employee-dashboard .token-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 24px !important;
+  }
+  .employee-dashboard .queue-preview { padding: 20px !important; }
+}
+
+/* Centered NOW SERVING section */
+.employee-dashboard .now-serving-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.employee-dashboard .now-serving-box {
+  width: 100%;
+  max-width: 900px;
+  background: transparent !important;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  padding: 28px;
+}
+
+/* Action buttons container */
+.employee-dashboard .action-buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 28px;
+  margin-top: -12px;
+}
+
+/* Centered ACTIONS section */
+.employee-dashboard .actions-section {
+  max-width: 900px;
+  margin: 0 auto 28px auto;
+  padding: 24px;
+  background: transparent !important;
+  border-radius: 12px;
+  border: 2px solid rgba(59,130,246,0.15);
+  width: 100%;
+}
+
+.employee-dashboard .actions-section h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.employee-dashboard .actions-section .action-btn-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.employee-dashboard .actions-section .action-btn {
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 10px 20px rgba(15,23,42,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  text-align: center;
+  min-height: 50px;
+}
+
+.employee-dashboard .actions-section .action-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(15,23,42,0.15);
+}
+
+.employee-dashboard .actions-section .action-btn:active {
+  transform: translateY(-1px);
+}
+
+.employee-dashboard .actions-section .action-btn-primary {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: white;
+}
+
+.employee-dashboard .actions-section .action-btn-primary:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+}
+
+.employee-dashboard .actions-section .action-btn-secondary {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  color: white;
+}
+
+.employee-dashboard .actions-section .action-btn-secondary:hover {
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+  box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4);
+}
+
+.employee-dashboard .stats-row span:first-child{ color:#4B5563; }
+
+/* Right actions */
+.employee-dashboard .actions .btn-wide{
+  padding:12px 16px;
+  border-radius:10px;
+}
+
+/* small improvements for queue cards */
+.employee-dashboard .queue-preview .token-card{
+  background: linear-gradient(90deg, rgba(245,247,255,0.92), rgba(255,255,255,0.7));
+  border-left: 6px solid rgba(59,130,246,0.95);
+  /* match main token-card sizing so inner card appears larger */
+  width: 1220px;
+  max-width: 600px;
+  gap: 20px;
+}
+
+.employee-dashboard .alert-empty{
+  color: #92400e;
+  background: #fff7ed;
+  padding: 18px;
+  border-radius: 10px;
+}

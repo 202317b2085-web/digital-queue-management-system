@@ -1,0 +1,167 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2025-11-27T18:32:28.526+05:30  INFO 23280 --- [digital-queue-management] [           main] c.b.d.queue.management.Application       : Starting Application using Java 21.0.9 with PID 23280 (C:\Users\alfi2\Digital Queue Management\digital-queue-management-backend\target\digital-queue-management-1.0-SNAPSHOT.jar started by alfi2 in C:\Users\alfi2\Digital Queue Management\digital-queue-management-backend)
+2025-11-27T18:32:28.532+05:30  INFO 23280 --- [digital-queue-management] [           main] c.b.d.queue.management.Application       : The following 1 profile is active: "local"
+2025-11-27T18:32:32.323+05:30  INFO 23280 --- [digital-queue-management] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-27T18:32:32.704+05:30  INFO 23280 --- [digital-queue-management] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 336 ms. Found 4 JPA repository interfaces.
+2025-11-27T18:32:36.005+05:30  INFO 23280 --- [digital-queue-management] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-11-27T18:32:36.064+05:30  INFO 23280 --- [digital-queue-management] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-11-27T18:32:36.066+05:30  INFO 23280 --- [digital-queue-management] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2025-11-27T18:32:36.198+05:30  INFO 23280 --- [digital-queue-management] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-11-27T18:32:36.207+05:30  INFO 23280 --- [digital-queue-management] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 7429 ms
+2025-11-27T18:32:38.855+05:30  INFO 23280 --- [digital-queue-management] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-11-27T18:32:40.057+05:30  INFO 23280 --- [digital-queue-management] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection oracle.jdbc.driver.T4CConnection@53982523
+2025-11-27T18:32:40.069+05:30  INFO 23280 --- [digital-queue-management] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-11-27T18:32:40.136+05:30  INFO 23280 --- [digital-queue-management] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:oracle:thin:@//localhost:1521/XEPDB1 (Oracle 21.0)
+2025-11-27T18:32:41.032+05:30  INFO 23280 --- [digital-queue-management] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.100s)
+2025-11-27T18:32:41.075+05:30  INFO 23280 --- [digital-queue-management] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "DQMS_USERS": 1
+2025-11-27T18:32:41.089+05:30  INFO 23280 --- [digital-queue-management] [           main] o.f.core.internal.command.DbMigrate      : Schema "DQMS_USERS" is up to date. No migration necessary.
+2025-11-27T18:32:41.428+05:30  INFO 23280 --- [digital-queue-management] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-27T18:32:41.720+05:30  INFO 23280 --- [digital-queue-management] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2025-11-27T18:32:41.884+05:30  INFO 23280 --- [digital-queue-management] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-11-27T18:32:42.986+05:30  INFO 23280 --- [digital-queue-management] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-27T18:32:43.148+05:30  WARN 23280 --- [digital-queue-management] [           main] org.hibernate.orm.deprecation            : HHH90000025: OracleDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-27T18:32:43.211+05:30  INFO 23280 --- [digital-queue-management] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 21.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-11-27T18:32:45.928+05:30  INFO 23280 --- [digital-queue-management] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-27T18:32:45.936+05:30  INFO 23280 --- [digital-queue-management] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-27T18:32:47.914+05:30  INFO 23280 --- [digital-queue-management] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-11-27T18:32:50.794+05:30  WARN 23280 --- [digital-queue-management] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-11-27T18:32:50.904+05:30  INFO 23280 --- [digital-queue-management] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name authService
+2025-11-27T18:32:53.274+05:30  INFO 23280 --- [digital-queue-management] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2025-11-27T18:32:53.278+05:30  INFO 23280 --- [digital-queue-management] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@1ffd6df2]]
+2025-11-27T18:32:53.282+05:30  INFO 23280 --- [digital-queue-management] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2025-11-27T18:32:53.428+05:30  INFO 23280 --- [digital-queue-management] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-11-27T18:32:53.466+05:30  INFO 23280 --- [digital-queue-management] [           main] c.b.d.queue.management.Application       : Started Application in 27.37 seconds (process running for 29.763)
+2025-11-27T18:32:53.482+05:30  INFO 23280 --- [digital-queue-management] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+Table BRANCHES exists, rows=2
+Table USERS exists, rows=3
+Table TOKENS exists, rows=0
+Table SERVICES exists, rows=3
+2025-11-27T18:32:53.727+05:30  INFO 23280 --- [digital-queue-management] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-11-27T18:32:53.742+05:30  INFO 23280 --- [digital-queue-management] [ionShutdownHook] o.s.m.s.b.SimpleBrokerMessageHandler     : Stopping...
+2025-11-27T18:32:53.744+05:30  INFO 23280 --- [digital-queue-management] [ionShutdownHook] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@1ffd6df2]]
+2025-11-27T18:32:53.746+05:30  INFO 23280 --- [digital-queue-management] [ionShutdownHook] o.s.m.s.b.SimpleBrokerMessageHandler     : Stopped.
+2025-11-27T18:32:53.756+05:30  INFO 23280 --- [digital-queue-management] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-11-27T18:32:53.764+05:30  INFO 23280 --- [digital-queue-management] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-11-27T18:32:53.770+05:30  WARN 23280 --- [digital-queue-management] [           main] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-1 - Connection oracle.jdbc.driver.T4CConnection@53982523 marked as broken because of SQLSTATE(08006), ErrorCode(17002)
+
+java.sql.SQLRecoverableException: IO Error
+	at oracle.jdbc.driver.T4CStatement.executeForRows(T4CStatement.java:1209) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.OracleStatement.executeSQLStatement(OracleStatement.java:1819) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1471) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.OracleStatement.executeInternal(OracleStatement.java:2504) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.OracleStatement.execute(OracleStatement.java:2459) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.OracleStatementWrapper.execute(OracleStatementWrapper.java:327) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-6.3.0.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-6.3.0.jar!/:na]
+	at org.springframework.jdbc.core.JdbcTemplate$1ExecuteStatementCallback.doInStatement(JdbcTemplate.java:435) ~[spring-jdbc-6.2.7.jar!/:6.2.7]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:393) ~[spring-jdbc-6.2.7.jar!/:6.2.7]
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:444) ~[spring-jdbc-6.2.7.jar!/:6.2.7]
+	at com.bits.digital.queue.management.config.DevDatabaseSetup.lambda$resetAndMigrate$0(DevDatabaseSetup.java:29) ~[!/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$5(SpringApplication.java:789) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:797) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:788) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at com.bits.digital.queue.management.Application.main(Application.java:9) ~[!/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[digital-queue-management-1.0-SNAPSHOT.jar:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[digital-queue-management-1.0-SNAPSHOT.jar:na]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[digital-queue-management-1.0-SNAPSHOT.jar:na]
+Caused by: java.nio.channels.AsynchronousCloseException: null
+	at java.base/java.nio.channels.spi.AbstractInterruptibleChannel.end(AbstractInterruptibleChannel.java:203) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.endRead(SocketChannelImpl.java:396) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:436) ~[na:na]
+	at oracle.net.nt.TimeoutSocketChannel.read(TimeoutSocketChannel.java:415) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.net.ns.NSProtocolNIO.doSocketRead(NSProtocolNIO.java:1127) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.net.ns.NIOPacket.readHeader(NIOPacket.java:266) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.net.ns.NIOPacket.readPacketFromSocketChannel(NIOPacket.java:198) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.net.ns.NIOPacket.readFromSocketChannel(NIOPacket.java:140) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.net.ns.NIOPacket.readFromSocketChannel(NIOPacket.java:113) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.net.ns.NIONSDataChannel.readDataFromSocketChannel(NIONSDataChannel.java:97) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.T4CMAREngineNIO.prepareForUnmarshall(T4CMAREngineNIO.java:833) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.T4CMAREngineNIO.unmarshalUB1(T4CMAREngineNIO.java:486) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:622) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:298) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:511) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.T4CStatement.doOall8(T4CStatement.java:122) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	at oracle.jdbc.driver.T4CStatement.executeForRows(T4CStatement.java:1199) ~[ojdbc11-21.9.0.0.jar!/:21.9.0.0.0]
+	... 36 common frames omitted
+
+2025-11-27T18:32:53.831+05:30  INFO 23280 --- [digital-queue-management] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-11-27T18:32:53.902+05:30 ERROR 23280 --- [digital-queue-management] [           main] o.s.boot.SpringApplication               : Application run failed
+
+org.flywaydb.core.internal.exception.FlywaySqlException: Unable to obtain connection from database: HikariDataSource HikariDataSource (HikariPool-1) has been closed.
+------------------------------------------------------------------------------------------------------------
+SQL State  : null
+Error Code : 0
+Message    : HikariDataSource HikariDataSource (HikariPool-1) has been closed.
+
+	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:60) ~[flyway-core-10.8.1.jar!/:na]
+	at org.flywaydb.core.internal.jdbc.JdbcConnectionFactory.<init>(JdbcConnectionFactory.java:72) ~[flyway-core-10.8.1.jar!/:na]
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:134) ~[flyway-core-10.8.1.jar!/:na]
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:147) ~[flyway-core-10.8.1.jar!/:na]
+	at com.bits.digital.queue.management.config.DevDatabaseSetup.lambda$resetAndMigrate$0(DevDatabaseSetup.java:43) ~[!/:na]
+	at org.springframework.boot.SpringApplication.lambda$callRunner$5(SpringApplication.java:789) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86) ~[spring-core-6.2.7.jar!/:6.2.7]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:797) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:788) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.lambda$callRunners$3(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184) ~[na:na]
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151) ~[na:na]
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174) ~[na:na]
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234) ~[na:na]
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596) ~[na:na]
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:773) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:325) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1362) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1351) ~[spring-boot-3.5.0.jar!/:3.5.0]
+	at com.bits.digital.queue.management.Application.main(Application.java:9) ~[!/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:102) ~[digital-queue-management-1.0-SNAPSHOT.jar:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[digital-queue-management-1.0-SNAPSHOT.jar:na]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[digital-queue-management-1.0-SNAPSHOT.jar:na]
+Caused by: java.sql.SQLException: HikariDataSource HikariDataSource (HikariPool-1) has been closed.
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:95) ~[HikariCP-6.3.0.jar!/:na]
+	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:48) ~[flyway-core-10.8.1.jar!/:na]
+	... 29 common frames omitted
+
+2025-11-27T18:32:53.937+05:30  INFO 23280 --- [digital-queue-management] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

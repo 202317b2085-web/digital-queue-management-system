@@ -1,0 +1,655 @@
+/* ============================================================
+   MY TOKENS - PROFESSIONAL STYLING
+   ============================================================ */
+
+/* Container */
+.my-tokens-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 2rem 2.5rem;
+}
+
+/* Header Section */
+.my-tokens-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.my-tokens-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgb(255, 255, 255);
+  margin: 0;
+}
+
+.my-tokens-subtitle {
+  font-size: 1rem;
+  color: rgb(255, 255, 255);
+  margin-top: 0.25rem;
+}
+
+.my-tokens-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Refresh Button */
+.refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #29e0a9 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e40af 0%, #29e0a9 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+}
+
+.refresh-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refresh-icon {
+  font-size: 1.1rem;
+  animation: spin 1s linear infinite;
+}
+
+.refresh-icon.idle {
+  animation: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Loading State */
+.my-tokens-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  padding: 2rem;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--neutral-200);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 1rem;
+  color: var(--neutral-700);
+  font-weight: 500;
+}
+
+/* Error/Empty State Messages */
+.my-tokens-message {
+  border-radius: var(--radius-lg);
+  border-left: 5px solid;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-warning {
+  background: linear-gradient(135deg, #fef3c7 0%, #fce8a0 100%);
+  border-left-color: #f59e0b;
+  color: #92400e;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.15);
+}
+
+.message-empty {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border-left-color: #9ca3af;
+  color: var(--neutral-700);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.message-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.message-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Tokens Grid */
+.my-tokens-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  animation: fadeIn 0.5s ease-out;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  backdrop-filter: none;
+  width: 100%;
+}
+
+@media (max-width: 1400px) {
+  .my-tokens-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .my-tokens-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-tokens-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-tokens-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Token Card Container */
+.token-card-wrapper {
+  animation: scaleIn 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.token-card-wrapper:nth-child(1) { animation-delay: 0.05s; }
+.token-card-wrapper:nth-child(2) { animation-delay: 0.1s; }
+.token-card-wrapper:nth-child(3) { animation-delay: 0.15s; }
+.token-card-wrapper:nth-child(4) { animation-delay: 0.2s; }
+.token-card-wrapper:nth-child(5) { animation-delay: 0.25s; }
+.token-card-wrapper:nth-child(6) { animation-delay: 0.3s; }
+.token-card-wrapper:nth-child(n+7) { animation-delay: 0.35s; }
+
+/* Enhanced Token Card Styling */
+.token-card-wrapper > * {
+  background: transparent !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.token-card-wrapper > *::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #2563eb 100%);
+  background-size: 200% 100%;
+}
+
+.token-card-wrapper:hover > * {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Token Number Styling */
+.token-card-wrapper > * .token-number {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: white;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Status Badge Styling */
+.token-card-wrapper > * .status-badge {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Service Code Styling */
+.token-card-wrapper > * .service-code {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: inline-block;
+}
+
+/* Branch ID Styling */
+.token-card-wrapper > * .branch-id {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: inline-block;
+}
+
+/* Button Styling */
+.token-card-wrapper > * button {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0.6rem 1.2rem !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+  cursor: pointer !important;
+}
+
+.token-card-wrapper > * button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35) !important;
+}
+
+.token-card-wrapper > * button:active {
+  transform: translateY(0) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .my-tokens-page {
+    padding: 1rem 0.75rem;
+  }
+
+  .my-tokens-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .my-tokens-title {
+    font-size: 2rem;
+  }
+
+  .my-tokens-actions {
+    width: 100%;
+  }
+
+  .refresh-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-tokens-page {
+    padding: 1rem 0.5rem;
+  }
+
+  .my-tokens-container {
+    padding: 0;
+  }
+
+  .my-tokens-title {
+    font-size: 1.75rem;
+  }
+
+  .my-tokens-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .refresh-btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .my-tokens-message {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .message-title {
+    font-size: 1rem;
+  }
+
+  .message-text {
+    font-size: 0.9rem;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border-width: 3px;
+  }
+
+  .loading-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Utility Classes */
+.grid-col-full {
+  grid-column: 1 / -1;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+.gap-3 { gap: 1.5rem; }
+.gap-4 { gap: 2rem; }
+
+.p-4 { padding: 1.5rem; }
+.p-6 { padding: 0.5rem; }
+.px-4 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+
+.mb-4 { margin-bottom: 1.5rem; }
+.mb-6 { margin-bottom: 2rem; }
+.mt-2 { margin-top: 0.5rem; }
+
+/* ============================================================
+   TOKEN CARD DETAILED STYLING
+   ============================================================ */
+
+/* Token Card Header */
+.token-card-wrapper > * .bg-gradient-to-r {
+  background: linear-gradient(135deg, #0492C2 0%, #52B2BF 100%);
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.token-card-wrapper > * .text-xs.font-semibold.uppercase.opacity-80 {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  opacity: 0.9 !important;
+}
+
+.token-card-wrapper > * .text-3xl {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0.5rem 0 0 0;
+}
+
+/* Status Section - Enhanced Layout */
+.token-card-wrapper > * .flex.items-center.justify-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+}
+
+.token-card-wrapper > * .border-t.border-b {
+  border-top: 2px solid #e5e7eb;
+  border-bottom: 2px solid #e5e7eb;
+  padding: 1rem 0;
+  margin: 0.5rem 0;
+}
+
+/* Status Label */
+.token-card-wrapper > * .text-sm.font-semibold.text-gray-700 {
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Status Badge - Waiting */
+.token-card-wrapper > * .bg-purple-100 {
+  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%) !important;
+  color: #6b21a8 !important;
+  border: 2px solid #c084fc !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2) !important;
+}
+
+/* Status Badge - Cancelled (red) */
+.token-card-wrapper > * .bg-red-100 {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
+  color: #991b1b !important;
+  border: 2px solid #fca5a5 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.12) !important;
+}
+
+/* Status Badge - Other States */
+.token-card-wrapper > * .bg-green-100 {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%) !important;
+  color: #15803d !important;
+  border: 2px solid #4ade80 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(74, 222, 128, 0.2) !important;
+}
+
+.token-card-wrapper > * .bg-blue-100 {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
+  color: #1e40af !important;
+  border: 2px solid #60a5fa !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(96, 165, 250, 0.2) !important;
+}
+
+.token-card-wrapper > * .bg-yellow-100 {
+  background: linear-gradient(135deg, #fef3c7 0%, #fce8a0 100%) !important;
+  color: #92400e !important;
+  border: 2px solid #fbbf24 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.2) !important;
+}
+
+/* Counter Information */
+.token-card-wrapper > * .font-mono.bg-gray-100 {
+  /* background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%) !important; */
+  color: white !important;
+  padding: 0.6rem 1rem !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  font-family: 'Courier New', monospace !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Details Grid - Service Code & Branch ID */
+.token-card-wrapper > * .grid.grid-cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #f0f0f0;
+}
+
+.token-card-wrapper > * .grid.grid-cols-2 > div {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.token-card-wrapper > * .grid.grid-cols-2 .text-gray-500 {
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  margin-bottom: 0.4rem !important;
+}
+
+.token-card-wrapper > * .grid.grid-cols-2 .font-mono {
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  color: white !important;
+  font-family: 'Courier New', monospace !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+/* Card Footer - Button Styling */
+.token-card-wrapper > * .bg-gray-50 {
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.token-card-wrapper > * .bg-gray-50 button {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  padding: 0.7rem 1.2rem !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+}
+
+.token-card-wrapper > * .bg-gray-50 button:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35) !important;
+}
+
+.token-card-wrapper > * .bg-gray-50 button:active {
+  transform: translateY(0) !important;
+}
+
+/* ============================================================
+   Compact Overrides - reduce line spacing and vertical gaps
+   ============================================================ */
+
+/* container and global line spacing */
+.my-tokens-container{ padding: 1.25rem 1.5rem !important; line-height: 1.15 !important; }
+.my-tokens-header{ margin-bottom: 0.7rem !important; }
+.my-tokens-title{ font-size: 2.75rem !important; line-height: 1.05 !important; }
+.my-tokens-subtitle{ font-size: 1rem !important; margin-top: 0.2rem !important; }
+.my-tokens-actions{ gap: 0.6rem !important; }
+
+/* messages and loading */
+.my-tokens-loading{ padding: 1.25rem !important; min-height: 320px !important; }
+.loading-spinner{ gap: 0.6rem !important; }
+.message-title{ font-size: 1.05rem !important; margin-bottom: 0.35rem !important; }
+.message-text{ font-size: 0.92rem !important; line-height: 1.35 !important; }
+.my-tokens-message{ padding: 1rem !important; margin-bottom: 1rem !important; }
+
+/* grid density */
+.my-tokens-grid{ gap: 1rem !important; grid-template-columns: repeat(5, 1fr) !important; }
+@media (max-width: 1400px){ .my-tokens-grid{ grid-template-columns: repeat(5,1fr) !important; } }
+@media (max-width: 1024px){ .my-tokens-grid{ grid-template-columns: repeat(4,1fr) !important; gap: 0.9rem !important; } }
+@media (max-width: 768px){ .my-tokens-grid{ grid-template-columns: repeat(3,1fr) !important; gap: 0.8rem !important; } }
+@media (max-width: 480px){ .my-tokens-grid{ grid-template-columns: repeat(2,1fr) !important; gap: 0.6rem !important; } }
+
+/* token card compacting */
+.token-card-wrapper > *{ box-shadow: 0 4px 16px rgba(0,0,0,0.06) !important; transition: all 0.22s ease !important; }
+.token-card-wrapper > *::before{ height: 2px !important; }
+.token-card-wrapper > * .token-number{ padding: 0.6rem !important; font-size: 0.9rem !important; }
+.token-card-wrapper > * button{ padding: 0.45rem 0.9rem !important; font-size: 0.82rem !important; }
+
+/* reduce utility spacing */
+.mb-4{ margin-bottom: 1rem !important; }
+.mb-6{ margin-bottom: 1.0rem !important; }
+.mt-2{ margin-top: 0.35rem !important; }

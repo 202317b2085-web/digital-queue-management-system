@@ -1,0 +1,672 @@
+/* =========================================
+   DQMS COMPONENT CSS HELPERS
+   Additional styling utilities for specific components
+   ========================================= */
+
+/* =========================================
+   COUNTER OPERATIONS STYLES
+   ========================================= */
+
+.counter-display {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+  animation: slideUp var(--transition-base);
+}
+
+.counter-number {
+  font-size: 7rem;
+  font-weight: 700;
+  margin: var(--spacing-xl) 0;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.counter-label {
+  font-size: 1.6rem;
+  opacity: 0.9;
+  margin-bottom: var(--spacing-md);
+}
+
+.counter-actions {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  margin-top: var(--spacing-xl);
+}
+
+.counter-action-btn {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(10px);
+}
+
+.counter-action-btn:hover {
+  background: white;
+  color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.counter-action-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   EMPLOYEE OPERATIONS PANEL
+   ========================================= */
+
+.operations-panel {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-md);
+  animation: slideUp var(--transition-base);
+}
+
+.operations-tabs {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: var(--spacing-md);
+}
+
+.operations-tab {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+  border-bottom: 3px solid transparent;
+}
+
+.operations-tab:hover {
+  color: var(--primary-color);
+}
+
+.operations-tab.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.operations-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transform: scaleX(0);
+  transition: transform var(--transition-base);
+}
+
+.operations-tab.active::after {
+  transform: scaleX(1);
+}
+
+.operations-content {
+  animation: fadeIn var(--transition-base);
+}
+
+/* =========================================
+   HOLD CONFIRMATION DIALOG
+   ========================================= */
+
+.hold-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn var(--transition-base);
+}
+
+.hold-dialog {
+  background: var(--bg-primary);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-2xl);
+  max-width: 500px;
+  width: 90%;
+  box-shadow: var(--shadow-2xl);
+  animation: slideUp var(--transition-base);
+  border-left: 4px solid var(--warning-color);
+}
+
+.hold-dialog-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--warning-color);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.hold-dialog-icon {
+  font-size: 2rem;
+}
+
+.hold-dialog-message {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.8;
+}
+
+.hold-dialog-details {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.hold-dialog-detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  font-size: 0.95rem;
+}
+
+.hold-dialog-detail-label {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.hold-dialog-detail-value {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.hold-dialog-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+}
+
+.hold-dialog-cancel {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hold-dialog-cancel:hover {
+  background: var(--border-color);
+}
+
+.hold-dialog-confirm {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: linear-gradient(135deg, var(--warning-color), var(--warning-dark));
+  border: none;
+  border-radius: var(--radius-lg);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-md);
+}
+
+.hold-dialog-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =========================================
+   CUSTOMER PROFILE SECTIONS
+   ========================================= */
+
+.customer-profile-hero {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.customer-profile-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.customer-profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-2xl);
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.customer-profile-info {
+  position: relative;
+  z-index: 1;
+}
+
+.customer-profile-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+}
+
+.customer-profile-email {
+  opacity: 0.95;
+  margin-bottom: var(--spacing-md);
+}
+
+.customer-profile-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: rgba(255, 255, 255, 0.2);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+.customer-profile-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-light);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.customer-token-history {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.customer-token-history-header {
+  padding: var(--spacing-lg);
+  border-bottom: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.customer-token-item {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.customer-token-item:last-child {
+  border-bottom: none;
+}
+
+.customer-token-item:hover {
+  background: var(--bg-secondary);
+}
+
+.customer-token-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  min-width: 60px;
+}
+
+.customer-token-details {
+  flex: 1;
+  margin: 0 var(--spacing-lg);
+}
+
+.customer-token-service {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.customer-token-time {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.customer-token-badge {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SERVICE/BRANCH SELECTION
+   ========================================= */
+
+.service-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.service-option {
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-align: center;
+}
+
+.service-option:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+/* Prevent harsh white hover/focus backgrounds inside customer/dashboard cards
+   This targets table rows, list items and native selects used in TakeToken pages. */
+.dashboard-wrapper .table tr:hover td,
+.dashboard-wrapper .table tbody tr:hover td,
+.dashboard-wrapper tbody tr:hover td {
+  background: transparent !important;
+}
+
+.dashboard-wrapper .list-item:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Make sure transparent selects don't show a bright white option highlight */
+select.form-select.transparent-select option,
+select.transparent-select option,
+.glass-select option {
+  background-color: rgba(0,0,0,0.48) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Fallback: when an option is hovered/active, keep it dark */
+select.form-select.transparent-select option:hover,
+select.transparent-select option:hover,
+.glass-select option:hover {
+  background-color: rgba(255,255,255,0.04) !important;
+}
+
+.service-option.selected {
+  border-color: var(--primary-color);
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(37, 99, 235, 0.2);
+}
+
+.service-option-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.service-option-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.service-option-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   STATISTICS DASHBOARD
+   ========================================= */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stat-box {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-base);
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-box-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-md);
+}
+
+.stat-box-value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-md);
+}
+
+.stat-box-footer {
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.stat-box-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.stat-box-trend.up {
+  color: var(--success-color);
+}
+
+.stat-box-trend.down {
+  color: var(--danger-color);
+}
+
+/* =========================================
+   FILTER & SEARCH BARS
+   ========================================= */
+
+.filter-bar {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.filter-label {
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.filter-input {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+  min-width: 150px;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.filter-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.filter-reset {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.filter-reset:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* =========================================
+   RESPONSIVE TWEAKS FOR COMPONENTS
+   ========================================= */
+
+@media (max-width: 768px) {
+  .counter-display {
+    padding: var(--spacing-xl);
+  }
+
+  .counter-number {
+    font-size: 3.5rem;
+  }
+
+  .counter-actions {
+    flex-direction: column;
+  }
+
+  .counter-action-btn {
+    width: 100%;
+  }
+
+  .customer-profile-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .operations-tabs {
+    flex-wrap: wrap;
+  }
+
+  .service-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-group {
+    flex-direction: column;
+  }
+
+  .filter-input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .counter-number {
+    font-size: 2.5rem;
+  }
+
+  .counter-action-btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+  }
+
+  .customer-profile-avatar {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+  }
+
+  .service-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .hold-dialog {
+    width: 95%;
+    padding: var(--spacing-lg);
+  }
+
+  .operations-tabs {
+    gap: var(--spacing-sm);
+  }
+
+  .operations-tab {
+    padding: var(--spacing-sm);
+    font-size: 0.9rem;
+  }
+}

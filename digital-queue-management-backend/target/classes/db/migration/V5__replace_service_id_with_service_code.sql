@@ -1,0 +1,5 @@
+﻿-- Flyway Migration V5: Ensure SERVICE_CODE column exists in TOKENS table
+-- Ensure SERVICE_CODE is properly set
+ALTER TABLE TOKENS MODIFY SERVICE_CODE VARCHAR2(50) NOT NULL DEFAULT 'DEPOSIT';
+
+COMMIT;

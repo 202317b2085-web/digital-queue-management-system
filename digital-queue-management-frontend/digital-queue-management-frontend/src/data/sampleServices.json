@@ -1,0 +1,7 @@
+[
+  {"id": 1, "code": "ACC001", "name": "Account Opening", "description": "Open new customer accounts and KYC checks."},
+  {"id": 2, "code": "LAO001", "name": "Loan Application", "description": "Apply for personal and business loans."},
+  {"id": 3, "code": "PRD001", "name": "Product Inquiry", "description": "General product information and enquiries."},
+  {"id": 4, "code": "DPS001", "name": "Deposits & Withdrawal", "description": "Deposit and withdraw cash or cheques."},
+  {"id": 5, "code": "CRD001", "name": "Credit Card", "description": "Credit card application and support."}
+]

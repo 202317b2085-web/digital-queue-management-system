@@ -1,0 +1,24 @@
+/* Override styles for SignUpForm components — keep original file unchanged */
+
+/* Make the role (and branch) select fields have transparent background to match the hero background.
+   We keep borders and text color intact; only the white fill is removed. */
+
+.bg-signup .form-group select {
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  color: inherit;
+}
+
+/* Ensure focus state doesn't reintroduce a white background */
+.bg-signup .form-group select:focus {
+  background-color: transparent !important;
+  outline: none;
+}
+
+/* If the app adds utility classes to selects, include a fallback target */
+.form-group select {
+  background-color: transparent !important;
+}
